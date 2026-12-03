@@ -127,7 +127,7 @@ a { color:#24507E; } a:hover { color:#10233B; }
 </x-dc>
 <script type="text/x-dc" data-dc-script="">
 class Component extends DCLogic {
-  state = { week: 0, pick: '14-am-0', shown: false };
+  state = { week: 0, pick: '14-eve-0', shown: false };
   componentDidMount() { requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ shown: true }))); }
   renderVals() {
     const variant = 'C';
@@ -140,7 +140,7 @@ class Component extends DCLogic {
       travel: { label: 'Travel', bg: '#EEF1F5', bar: '#9AA6B4', fg: '#33465C' }
     };
     const ev = {
-      14: { am: ["Restart Academy ('Tung Ton Dee') · Sasin, Chula", 'school', "Restart Academy ('Tung Ton Dee') at Sasin School of Management, Chulalongkorn University.", 'https://knowledge.tijthailand.org/article/detail/restart-academy-interview', 'VISIT ACADEMY PAGE ↗'], eve: ['Bangkok River Cruise Dinner', 'dinner'] },
+      14: { pm: ["Group dinner with Pear's family", 'dinner'], eve: ["Restart Academy ('Tung Ton Dee') · 6 PM", 'school', "Starts at 6:00 PM at Sasin School of Management, Chulalongkorn University.", 'https://knowledge.tijthailand.org/article/detail/restart-academy-interview', 'VISIT ACADEMY PAGE ↗'] },
       15: { pm: ['Wat Sa Kaeo School', 'school', 'Ang Thong\nCo-ed temple school. 1.5 hrs drive.', 'https://www.facebook.com/p/%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%E0%B8%AF-%E0%B8%88%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87-100064749697060/?locale=th_TH'], eve: ['Travel back to Bangkok', 'travel'] },
       16: { am: ['Bangkok University · venture building', 'uni', 'Train-the-Trainer.'], pm: ['Bangkok University · applied AI', 'uni', 'Train-the-Trainer.'], eve: ['Group Dinner', 'dinner', 'Thai seafood or Chinese.'] },
       18: { am: ['Thu Dau Mot University (TDMU) · full day', 'uni'], pm: ['Thu Dau Mot University (TDMU) · full day', 'uni'] },
