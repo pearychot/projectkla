@@ -19,9 +19,9 @@
 <script src="../assets/js/dc-runtime.js"></script>
 </head>
 <body>
-
 <x-dc>
 <helmet>
+<title>Schedule · Bangkok Program · Zhou &amp; Eesley Family Foundation</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body { margin:0; background:#BFDCF5; font-family:'Chivo',sans-serif; color:#10233B; }
@@ -30,38 +30,47 @@ a { color:#24507E; } a:hover { color:#10233B; }
 </helmet>
 <div>
   <div style="position:fixed; inset:0; z-index:0; background:linear-gradient(180deg, #D8EBFB 0%, #BFDCF5 38%, #9EC8EC 100%);"></div>
-  <nav data-m="nav" style="position:fixed; top:14px; left:16px; right:16px; z-index:50; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px clamp(16px,2vw,28px); background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-radius:16px; box-shadow:0 6px 24px rgba(16,35,59,0.10);">
-    <a href="../" data-m="brand" style="text-decoration:none; color:#10233B; font-size:clamp(14px,1.5vw,20px); white-space:nowrap;"><span style="font-family:'EB Garamond',serif; font-style:italic; font-weight:600;">Zhou &amp; Eesley Family Foundation</span> <span style="font-family:'EB Garamond',serif;">in Bangkok</span></a>
-    <div data-m="navlinks" style="display:flex; gap:clamp(10px,1.3vw,20px); align-items:center; font-size:clamp(12px,1.05vw,13.5px); font-weight:400;">
+  <nav style="position:fixed; top:14px; left:16px; right:16px; z-index:50; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px clamp(16px,2vw,28px); background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-radius:16px; box-shadow:0 6px 24px rgba(16,35,59,0.10);">
+    <a href="../" style="text-decoration:none; color:#10233B; font-size:clamp(14px,1.5vw,20px); white-space:nowrap;"><span style="font-family:'EB Garamond',serif; font-style:italic; font-weight:600;">Zhou &amp; Eesley Family Foundation</span> <span style="font-family:'EB Garamond',serif;">in Bangkok</span></a>
+    <div style="display:flex; gap:clamp(10px,1.3vw,20px); align-items:center; font-size:clamp(12px,1.05vw,13.5px); font-weight:400;">
       <a href="../#program" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Program</a>
       <a href="../#curriculum" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Curriculum</a>
-      <a href="../#team" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Teaching Team</a>
       <a href="../#cohost" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Co-host</a>
       <a href="../#sponsor" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Sponsor</a>
+      <a href="../#team" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Teaching Team</a>
       <a href="../#faq" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">FAQ</a>
       <a href="../#attend" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Attend</a>
       <a href="./" style="color:#10233B; text-decoration:none; font-weight:700; white-space:nowrap;">Schedule</a>
     </div>
   </nav>
 
-  <div data-m="sched-page" style="position:relative; z-index:1; padding:150px 32px 110px;">
+  <sc-if value="{{ showSchedule }}" hint-placeholder-val="{{ true }}">
+  <div style="position:relative; z-index:1; padding:150px 32px 110px;">
 
       <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:26px;">
         <div style="{{ in1 }}">
           <div style="display:flex; flex-direction:column; gap:8px;">
             <h1 style="margin:0; font-weight:900; font-size:clamp(30px,3.6vw,44px);">Bangkok Program Schedule</h1>
-            <div style="font-size:17px; color:#24507E; font-weight:700;">14–23 December 2026 <span style="font-size:14px; font-weight:400; color:#33465C;">(schedule is subject to change)</span></div>
+            <div style="font-size:17px; color:#24507E; font-weight:700;">December 13–24, 2026 <span style="font-size:14px; font-weight:400; color:#33465C;">(schedule is subject to change)</span></div>
           </div>
-          <div style="display:flex; gap:14px; flex-wrap:wrap;">
-            <sc-for list="{{ legend }}" as="l" hint-placeholder-count="6">
-              <div style="display:flex; align-items:center; gap:6px; font-size:12.5px; color:#10233B;"><span style="{{ l.dot }}"></span>{{ l.label }}</div>
-            </sc-for>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:14px;">
+            <sc-if value="{{ headBtn }}" hint-placeholder-val="{{ false }}">
+              <a href="#top" onClick="{{ openLogin }}" style="display:flex; align-items:center; gap:10px; background:#FFFFFF; color:#10233B; border-radius:999px; padding:10px 10px 10px 18px; font-size:13.5px; text-decoration:none; box-shadow:0 6px 24px rgba(16,35,59,0.10); white-space:nowrap; cursor:pointer;" style-hover="box-shadow:0 8px 28px rgba(16,35,59,0.18); color:#10233B;"><span>Organizer? <b>Sign in for full details</b></span><span style="background:#10233B; color:#FFFFFF; border-radius:999px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px;">→</span></a>
+            </sc-if>
+            <sc-if value="{{ authed }}" hint-placeholder-val="{{ false }}">
+              <a href="#top" onClick="{{ signOut }}" style="display:flex; align-items:center; gap:8px; background:#E3F2EA; color:#0F3B25; border-radius:999px; padding:10px 16px; font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; cursor:pointer;" style-hover="background:#D2EBDD; color:#0F3B25;"><span style="width:8px; height:8px; border-radius:999px; background:#2E8A5A; display:inline-block;"></span>Organizer view<span style="font-weight:400; color:#2E8A5A;">· Sign out</span></a>
+            </sc-if>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <sc-for list="{{ legend }}" as="l" hint-placeholder-count="6">
+                <div style="display:flex; align-items:center; gap:6px; font-size:12.5px; color:#10233B;"><span style="{{ l.dot }}"></span>{{ l.label }}</div>
+              </sc-for>
+            </div>
           </div>
         </div>
         <div style="{{ in2 }}">
-          <div data-m="sched-card" style="flex:1 1 480px; min-width:0; box-sizing:border-box; background:rgba(255,255,255,0.92); border-radius:24px; padding:22px; box-shadow:0 16px 50px rgba(16,35,59,0.12); display:flex; flex-direction:column; gap:24px;">
+          <div style="flex:1 1 480px; min-width:0; box-sizing:border-box; background:rgba(255,255,255,0.92); border-radius:24px; padding:22px; box-shadow:0 16px 50px rgba(16,35,59,0.12); display:flex; flex-direction:column; gap:24px;">
             <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="2">
-              <div data-m="sched-grid" style="display:grid; grid-template-columns:32px repeat(7,minmax(0,1fr)); gap:4px;">
+              <div style="display:grid; grid-template-columns:32px repeat(7,minmax(0,1fr)); gap:4px;">
                 <div></div>
                 <sc-for list="{{ w.days }}" as="d" hint-placeholder-count="7">
                   <div style="{{ d.head }}"><div style="font-size:10px; font-weight:700; letter-spacing:0.1em; color:#5A6B7E;">{{ d.dow }}</div><div style="font-size:16px; font-weight:900;">{{ d.num }}</div></div>
@@ -69,9 +78,9 @@ a { color:#24507E; } a:hover { color:#10233B; }
                 <sc-for list="{{ w.rows }}" as="r" hint-placeholder-count="3">
                   <div style="font-size:10px; font-weight:700; letter-spacing:0.08em; color:#8A97A6; align-self:center;">{{ r.label }}</div>
                   <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7">
-                    <div data-m="sched-slot" data-n="{{ c.n }}" style="{{ c.wrap }}">
+                    <div style="{{ c.wrap }}">
                       <sc-for list="{{ c.items }}" as="it" hint-placeholder-count="1">
-                        <div sc-camel-on-click="{{ it.sel }}" style="{{ it.box }}">{{ it.title }}</div>
+                        <div onClick="{{ it.sel }}" style="{{ it.box }}">{{ it.title }}</div>
                       </sc-for>
                     </div>
                   </sc-for>
@@ -80,36 +89,117 @@ a { color:#24507E; } a:hover { color:#10233B; }
             </sc-for>
             <div style="font-size:12.5px; color:#5A6B7E;">Select any session to see details.</div>
           </div>
-          <div data-m="sched-detail" style="flex:0 1 290px; min-width:260px; box-sizing:border-box; max-width:380px; position:sticky; top:110px; background:#10233B; color:#FFFFFF; border-radius:24px; padding:30px; display:flex; flex-direction:column; gap:14px; box-shadow:0 16px 50px rgba(16,35,59,0.2);">
-            <div style="display:flex; align-items:center; gap:8px;"><span style="{{ det.dot }}"></span><span style="font-size:11px; font-weight:700; letter-spacing:0.12em; color:#8FB8E0;">{{ det.kind }}</span></div>
+          <div style="flex:0 1 290px; min-width:260px; box-sizing:border-box; max-width:380px; position:sticky; top:110px; background:#10233B; color:#FFFFFF; border-radius:24px; padding:30px; display:flex; flex-direction:column; gap:14px; box-shadow:0 16px 50px rgba(16,35,59,0.2);">
+            <sc-if value="{{ det.badge }}" hint-placeholder-val="{{ false }}">
+              <div style="align-self:flex-start; display:flex; flex-direction:column; gap:1px; background:#FFFFFF; color:#10233B; border-radius:12px; padding:8px 12px;"><span style="font-size:10px; font-weight:700; letter-spacing:0.12em; color:#5A6B7E;">LEAD ORGANIZER</span><span style="font-size:14px; font-weight:900;">{{ det.badge }}</span></div>
+            </sc-if>
+            <div style="display:flex; align-items:center; gap:8px; white-space:nowrap; min-width:0;"><span style="{{ det.dot }}"></span><span style="font-size:11px; font-weight:700; letter-spacing:0.12em; color:#8FB8E0; flex:none;">{{ det.kind }}</span><sc-if value="{{ det.leadInline }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px; font-weight:700; color:#AACDEE; overflow:hidden; text-overflow:ellipsis; min-width:0;">· {{ det.leadInline }}</span></sc-if></div>
             <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#AACDEE;">{{ det.when }}</div>
             <h2 style="margin:0; font-size:24px; font-weight:900; line-height:1.25;">{{ det.title }}</h2>
             <sc-if value="{{ det.sub }}" hint-placeholder-val="{{ false }}">
               <p style="margin:0; font-size:15px; line-height:1.65; color:#E8EEF5; white-space:pre-line;">{{ det.sub }}</p>
             </sc-if>
+            <sc-if value="{{ det.hasTeam }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; flex-direction:column; gap:6px; background:rgba(255,255,255,0.06); border-radius:12px; padding:12px 14px;">
+                <sc-for list="{{ det.team }}" as="tm" hint-placeholder-count="3">
+                  <div style="display:grid; grid-template-columns:minmax(0,96px) 1fr; gap:10px; font-size:13px; line-height:1.45;"><span style="font-size:10.5px; font-weight:700; letter-spacing:0.08em; color:#8FB8E0; padding-top:2px;">{{ tm.k }}</span><span style="color:#E8EEF5;">{{ tm.v }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ org.on }}" hint-placeholder-val="{{ false }}">
+              <div style="border-top:1px solid rgba(255,255,255,0.18); padding-top:16px; display:flex; flex-direction:column; gap:14px;">
+                <sc-if value="{{ org.tabsOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex; gap:4px; flex-wrap:nowrap; background:rgba(255,255,255,0.08); border-radius:999px; padding:4px;">
+                    <sc-for list="{{ org.tabs }}" as="tb" hint-placeholder-count="4"><button onClick="{{ tb.sel }}" style="{{ tb.style }}">{{ tb.label }}</button></sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ org.tlOn }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex; flex-direction:column;">
+                    <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; color:#8FB8E0; margin-bottom:12px;">TIMELINE</div>
+                    <sc-for list="{{ org.tl }}" as="t" hint-placeholder-count="5">
+                  <div style="display:grid; grid-template-columns:56px 14px 1fr; column-gap:10px;">
+                    <div style="{{ t.timeStyle }}">{{ t.time }}</div>
+                    <div style="display:flex; flex-direction:column; align-items:center;"><span style="{{ t.dot }}"></span><span style="{{ t.line }}"></span></div>
+                    <div style="padding-bottom:14px; display:flex; flex-direction:column; gap:2px;">
+                      <div style="{{ t.titleStyle }}">{{ t.title }}</div>
+                      <div style="font-size:12.5px; line-height:1.5; color:#AACDEE; white-space:pre-line;">{{ t.sub }}</div>
+                      <sc-if value="{{ t.hasUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ t.url }}" target="_blank" rel="noopener" style="font-size:12.5px; font-weight:700; color:#FFFFFF;" style-hover="color:#AACDEE;">Open in Maps ↗</a></sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+                  </div>
+                </sc-if>
+                <sc-for list="{{ org.secs }}" as="sec" hint-placeholder-count="2">
+                  <div style="display:flex; flex-direction:column; gap:10px; border-top:1px solid rgba(255,255,255,0.12); padding-top:14px;">
+                    <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; color:#8FB8E0;">{{ sec.label }}</div>
+                    <sc-for list="{{ sec.rows }}" as="r" hint-placeholder-count="3"><div style="display:flex; flex-direction:column; gap:2px;"><div style="font-size:10.5px; font-weight:700; letter-spacing:0.08em; color:#8FB8E0;">{{ r.k }}</div><div style="font-size:13.5px; line-height:1.5; color:#E8EEF5; white-space:pre-line;">{{ r.v }}</div><sc-if value="{{ r.url }}" hint-placeholder-val="{{ false }}"><a href="{{ r.url }}" target="_blank" rel="noopener" style="font-size:12.5px; font-weight:700; color:#FFFFFF;" style-hover="color:#AACDEE;">{{ r.urlLabel }}</a></sc-if></div></sc-for>
+                  </div>
+                </sc-for>
+                <sc-for list="{{ org.phases }}" as="ph" hint-placeholder-count="3">
+                  <div style="display:flex; flex-direction:column; gap:10px; background:rgba(255,255,255,0.06); border-radius:14px; padding:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;"><div style="font-size:15px; font-weight:900; color:#FFFFFF;">{{ ph.title }}</div><div style="font-size:12px; font-weight:700; color:#AACDEE; white-space:nowrap;">{{ ph.time }}</div></div>
+                    <sc-for list="{{ ph.rows }}" as="r" hint-placeholder-count="3"><div style="display:flex; flex-direction:column; gap:2px;"><div style="font-size:10.5px; font-weight:700; letter-spacing:0.08em; color:#8FB8E0;">{{ r.k }}</div><div style="font-size:13.5px; line-height:1.5; color:#E8EEF5; white-space:pre-line;">{{ r.v }}</div><sc-if value="{{ r.url }}" hint-placeholder-val="{{ false }}"><a href="{{ r.url }}" target="_blank" rel="noopener" style="font-size:12.5px; font-weight:700; color:#FFFFFF;" style-hover="color:#AACDEE;">{{ r.urlLabel }}</a></sc-if></div></sc-for>
+                    <sc-for list="{{ ph.links }}" as="l" hint-placeholder-count="1"><a href="{{ l.url }}" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:2px; background:#FFFFFF; color:#10233B; border-radius:12px; padding:11px 14px; text-decoration:none;" style-hover="background:#E8EEF5; color:#10233B;"><span style="font-size:13.5px; font-weight:700;">{{ l.label }} ↗</span><span style="font-size:12px; line-height:1.45; color:#33465C;">{{ l.sub }}</span></a></sc-for>
+                    <sc-if value="{{ ph.help }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px; line-height:1.5; color:#E8EEF5; background:rgba(91,181,176,0.22); border-radius:10px; padding:10px 12px; white-space:pre-line;">{{ ph.help }}</div></sc-if>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ org.linksOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex; flex-direction:column; gap:8px; border-top:1px solid rgba(255,255,255,0.12); padding-top:14px;">
+                    <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; color:#8FB8E0;">LINKS</div>
+                    <sc-for list="{{ org.links }}" as="l" hint-placeholder-count="2"><a href="{{ l.url }}" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:2px; background:#FFFFFF; color:#10233B; border-radius:12px; padding:11px 14px; text-decoration:none;" style-hover="background:#E8EEF5; color:#10233B;"><span style="font-size:13.5px; font-weight:700;">{{ l.label }} ↗</span><span style="font-size:12px; line-height:1.45; color:#33465C;">{{ l.sub }}</span></a></sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ org.helpOn }}" hint-placeholder-val="{{ true }}">
+                  <div style="background:rgba(255,255,255,0.08); border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.55; color:#E8EEF5; white-space:pre-line;"><b>{{ org.helpHead }}</b> {{ org.help }}</div>
+                </sc-if>
+              </div>
+            </sc-if>
+            <sc-if value="{{ det.locked }}" hint-placeholder-val="{{ false }}">
+              <div style="border-top:1px solid rgba(255,255,255,0.18); padding-top:14px; font-size:13px; line-height:1.55; color:#AACDEE;">Organizers can sign in for times, venue, contacts and logistics.</div>
+            </sc-if>
             <sc-if value="{{ det.url }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ det.url }}" target="_blank" rel="noopener" style="align-self:flex-start; margin-top:6px; color:#FFFFFF; border:1.5px solid rgba(255,255,255,0.7); border-radius:999px; padding:12px 22px; font-size:12.5px; font-weight:700; letter-spacing:0.08em; text-decoration:none;" style-hover="background:rgba(255,255,255,0.12); color:#FFFFFF;">{{ det.cta }}</a>
+              <a href="{{ det.url }}" target="_blank" rel="noopener" style="align-self:flex-start; margin-top:6px; color:#FFFFFF; border:1.5px solid rgba(255,255,255,0.7); border-radius:999px; padding:12px 22px; font-size:12.5px; font-weight:700; letter-spacing:0.08em; text-decoration:none;" style-hover="background:rgba(255,255,255,0.12); color:#FFFFFF;">{{ det.urlLabel }}</a>
             </sc-if>
           </div>
         </div>
       </div>
   </div>
 
-  <div data-m="footer" style="position:relative; z-index:1; background:#10233B; color:#E8EEF5; padding:30px 48px;">
+  </sc-if>
+
+  <div style="position:relative; z-index:1; background:#10233B; color:#E8EEF5; padding:30px 48px;">
     <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; font-size:14px; flex-wrap:wrap; gap:16px;">
       <span style="font-family:'EB Garamond',serif; font-style:italic; font-size:17px;">Zhou &amp; Eesley Family Foundation · © 2026</span>
       <div style="display:flex; gap:24px;">
-        <a href="https://www.zhoueesleyfoundation.com/" style="color:#E8EEF5;" style-hover="color:#AACDEE;">About Foundation</a>
+        <a href="https://www.zhoueesleyfoundation.com/" style="color:#E8EEF5;" style-hover="color:#AACDEE;">About</a>
         <a href="https://tally.so/r/aOQVgy" target="_blank" rel="noopener" style="color:#E8EEF5;" style-hover="color:#AACDEE;">Partner</a>
-        <a href="#top" sc-camel-on-click="{{ openContact }}" style="color:#E8EEF5; cursor:pointer;" style-hover="color:#AACDEE;">Contact</a>
+        <a href="#top" onClick="{{ openContact }}" style="color:#E8EEF5; cursor:pointer;" style-hover="color:#AACDEE;">Contact</a>
+        <sc-if value="{{ footBtn }}" hint-placeholder-val="{{ false }}">
+          <a href="#top" onClick="{{ openPortal }}" style="color:#E8EEF5; cursor:pointer;" style-hover="color:#AACDEE;">Organizer Portal</a>
+        </sc-if>
       </div>
     </div>
   </div>
 
+  <sc-if value="{{ loginModal }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLogin }}" style="position:fixed; inset:0; z-index:200; background:rgba(16,35,59,0.55); display:flex; align-items:center; justify-content:center; padding:24px; overflow:auto;">
+      <div onClick="{{ stopProp }}" style="position:relative; width:min(420px, 100%); box-sizing:border-box; background:#FFFFFF; border-radius:24px; box-shadow:0 16px 50px rgba(16,35,59,0.25); padding:44px 40px 36px; display:flex; flex-direction:column; gap:14px; color:#10233B;">
+        <button onClick="{{ closeLogin }}" aria-label="Close" style="position:absolute; top:16px; right:16px; width:44px; height:44px; border:none; border-radius:999px; background:#E4E9EF; color:#10233B; font-size:20px; cursor:pointer;" style-hover="background:#D8DEE6;">×</button>
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; color:#24507E;">ORGANIZER PORTAL</div>
+        <h2 style="margin:0; font-weight:900; font-size:26px; line-height:1.2;">Sign in</h2>
+        <p style="margin:0; font-size:15px; line-height:1.6; color:#33465C;">Enter the access code from the Bangkok Program team to see full session details.</p>
+        <input ref="{{ codeRef }}" onKeyDown="{{ codeKey }}" placeholder="Access code" autocomplete="off" style="font-family:inherit; font-size:16px; padding:14px 16px; border:1.5px solid #C6CFD9; border-radius:12px; color:#10233B; outline:none; letter-spacing:0.08em;">
+        <sc-if value="{{ codeErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px; color:#B4232A; margin-top:-6px;">That access code is incorrect. Please try again.</div></sc-if>
+        <a href="#top" onClick="{{ submitCode }}" style="text-align:center; background:#10233B; color:#FFFFFF; border-radius:999px; padding:14px 28px; font-size:13px; font-weight:700; letter-spacing:0.08em; text-decoration:none; cursor:pointer;" style-hover="background:#24507E; color:#FFFFFF;">SIGN IN</a>
+        <div style="font-size:13px; color:#5A6B7E; text-align:center;">No code? <a href="#top" onClick="{{ openContact }}" style="cursor:pointer;">Contact Pear</a>.</div>
+      </div>
+    </div>
+  </sc-if>
+
   <sc-if value="{{ contactOpen }}" hint-placeholder-val="{{ false }}">
-    <div sc-camel-on-click="{{ closeContact }}" style="position:fixed; inset:0; z-index:210; background:rgba(16,35,59,0.55); display:flex; align-items:center; justify-content:center; padding:24px; overflow:auto;">
-      <div data-m="modal" sc-camel-on-click="{{ stopProp }}" style="position:relative; width:min(440px, 100%); max-height:calc(100vh - 48px); overflow:auto; box-sizing:border-box; background:#FFFFFF; border-radius:24px; box-shadow:0 16px 50px rgba(16,35,59,0.25); padding:48px 48px 44px; display:flex; flex-direction:column; gap:14px; align-items:center; text-align:center; color:#10233B;">
-        <button sc-camel-on-click="{{ closeContact }}" aria-label="Close" style="position:absolute; top:16px; right:16px; width:44px; height:44px; border:none; border-radius:999px; background:#E4E9EF; color:#10233B; font-size:20px; cursor:pointer;" style-hover="background:#D8DEE6;">×</button>
+    <div onClick="{{ closeContact }}" style="position:fixed; inset:0; z-index:210; background:rgba(16,35,59,0.55); display:flex; align-items:center; justify-content:center; padding:24px; overflow:auto;">
+      <div onClick="{{ stopProp }}" style="position:relative; width:min(440px, 100%); max-height:calc(100vh - 48px); overflow:auto; box-sizing:border-box; background:#FFFFFF; border-radius:24px; box-shadow:0 16px 50px rgba(16,35,59,0.25); padding:48px 48px 44px; display:flex; flex-direction:column; gap:14px; align-items:center; text-align:center; color:#10233B;">
+        <button onClick="{{ closeContact }}" aria-label="Close" style="position:absolute; top:16px; right:16px; width:44px; height:44px; border:none; border-radius:999px; background:#E4E9EF; color:#10233B; font-size:20px; cursor:pointer;" style-hover="background:#D8DEE6;">×</button>
         <h2 style="margin:0 0 10px; font-weight:900; font-size:26px; line-height:1.2; text-wrap:balance;">Contact the Bangkok Program Team</h2>
         <img src="../assets/images/img13.jpg" alt="Pear Chotbunwong" style="width:110px; height:110px; border-radius:50%; object-fit:cover; object-position:center 22%;">
         <div style="font-size:22px; font-weight:700;">Pear Chotbunwong</div>
@@ -125,9 +215,10 @@ a { color:#24507E; } a:hover { color:#10233B; }
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script="">
+<script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { week: 0, pick: '14-eve-0', shown: false };
+  state = { week: 0, pick: '14-eve-0', shown: false, view: 'a', dayOpen: false, mode: 'modal', authed: false, login: false, codeErr: false };
+  codeRef = React.createRef();
   componentDidMount() { requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ shown: true }))); }
   renderVals() {
     const variant = 'C';
@@ -139,17 +230,73 @@ class Component extends DCLogic {
       dinner: { label: 'Dinner', bg: '#E3F5F4', bar: '#5BB5B0', fg: '#1F4B49' },
       travel: { label: 'Travel', bg: '#EEF1F5', bar: '#9AA6B4', fg: '#33465C' }
     };
+    // Synced with the live schedule (zhoueesleyfoundation.com/programs/bangkok/projectkla/schedule/), 11 Dec 2026.
+    // A slot holds one session, or an array of sessions that run in parallel.
     const ev = {
-      14: { pm: ["Group dinner with Pear's family", 'dinner'], eve: ["Restart Academy ('Tung Ton Dee') · 6 PM", 'school', "Starts at 6:00 PM at Sasin School of Management, Chulalongkorn University.", 'https://knowledge.tijthailand.org/article/detail/restart-academy-interview', 'VISIT ACADEMY PAGE ↗'] },
-      15: { pm: ['Wat Sa Kaeo School', 'school', 'Ang Thong\nCo-ed temple school. 1.5 hrs drive.', 'https://www.facebook.com/p/%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%E0%B8%AF-%E0%B8%88%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87-100064749697060/?locale=th_TH'], eve: ['Travel back to Bangkok', 'travel'] },
+      14: { pm: ["Group dinner with Pear's family", 'dinner'], eve: ["Restart Academy ('Tung Ton Dee') · 6 PM", 'school', 'Starts at 6:00 PM at Sasin School of Management, Chulalongkorn University.', 'https://knowledge.tijthailand.org/article/detail/restart-academy-interview', 'VISIT ACADEMY PAGE ↗'] },
+      15: { am: ['Wat Sa Kaeo School', 'school', 'Ang Thong\nCo-ed temple school. 1.5 hrs drive.', 'https://www.facebook.com/p/%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%E0%B8%AF-%E0%B8%88%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87-100064749697060/?locale=th_TH'], pm: ['Wat Sa Kaeo School', 'school', 'Ang Thong\nCo-ed temple school. 1.5 hrs drive.', 'https://www.facebook.com/p/%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%E0%B8%AF-%E0%B8%88%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87-100064749697060/?locale=th_TH', '', 'cont'], eve: ['Travel back to Bangkok', 'travel'] },
       16: { am: ['Bangkok University · venture building', 'uni', 'Train-the-Trainer.'], pm: ['Bangkok University · applied AI', 'uni', 'Train-the-Trainer.'], eve: ['Group Dinner', 'dinner', 'Thai seafood or Chinese.'] },
       18: { am: ['Thu Dau Mot University (TDMU) · faculty session', 'uni', 'Session with TDMU faculty, followed by lunch with the TDMU management board.'], pm: ['Đinh Thiện Lý High School', 'school', 'Session with high school students, Ho Chi Minh City.'] },
-      19: { am: ['Wellspring International Bilingual School', 'school', 'Session for the launch of the school\u2019s new talent program, Ho Chi Minh City.'], pm: ['Fly back to Bangkok', 'travel'] },      
-  20: { am: [['G3 · 30 fellows', 'pub', 'For 30 AIS Academy fellows.\nRuns in parallel with G4.'], ['G4 · 30 coding teachers', 'pub', 'For 30 AIS Academy school coding teachers.\nRuns in parallel with G3.']], eve: ['Buddharaksa Foundation', 'dinner'] },
+      19: { am: ['Wellspring International Bilingual School', 'school', 'Session for the launch of the school\u2019s new talent program, Ho Chi Minh City.'], pm: ['Fly back to Bangkok', 'travel'] },
+      20: { am: [['G3 · 30 fellows', 'pub', 'For 30 AIS Academy fellows.\nRuns in parallel with G4.'], ['G4 · 30 coding teachers', 'pub', 'For 30 AIS Academy school coding teachers.\nRuns in parallel with G3.']], eve: ['Buddharaksa Foundation', 'dinner'] },
       21: { am: ['G1 Round 1 · 40 management', 'corp', 'For 40 management participants.'], pm: ['G1 Round 2 · 40 management', 'corp', 'For another 40 management participants.'], eve: ['AIS dinner', 'dinner'] },
       22: { am: ['Fly to Chiangrai', 'travel'], pm: ['', 'travel'], eve: ['Overnight stay', 'travel'] },
       23: { am: ['Border Patrol Police School Foundation (BSF)', 'school', 'Under the Royal Patronage of HRH Princess Maha Chakri Sirindhorn\nTrain-the-Trainer.'], pm: ['Fly back to Bangkok', 'travel'], eve: ['', 'travel'] }
     };
+    // Organizer-only detail. Each day: header, timeline, sections, links, help. Shown after sign-in.
+    const DECK15 = 'https://drive.google.com/drive/folders/1u2iKd8TmEG9Sn2yHovvXvwiZ6Zfqh527';
+    const SURVEY = 'https://docs.google.com/forms/d/e/1FAIpQLSdif17Xlum-hYusFmBPocuMRRy_wkry_YjDYq5XP8pRmAL17g/viewform';
+    const surveyLink = { label: 'Participant survey', sub: "Share at the end of the workshop. Taking part is voluntary, and the host won't see individual answers. If your site prefers another way to share it, tell Pear.", url: SURVEY };
+    const orgDays = {
+      13: {
+        title: 'Team arrives in Bangkok', sub: 'Chuck, Lijie, Phil + Elissa',
+        tl: [
+          { slot: 'am', time: 'Fri 22:40', title: 'Chuck + Lijie in the air', sub: 'PR 105 · SFO → Manila\nPR 730 · Manila → BKK' },
+          { slot: 'pm', time: '12:05', title: 'Chuck + Lijie land', sub: 'Suvarnabhumi (BKK) · PR 730' },
+          { slot: 'pm', time: '13:15', title: 'Car pickup', sub: 'Arrivals Hall, Door 4', key: true },
+          { slot: 'pm', time: '~14:15', title: 'Arrive at hotel', sub: 'The Westin Grande Sukhumvit' },
+          { slot: 'pm', time: '15:00', title: 'Elissa + Phil land', sub: 'Suvarnabhumi (BKK) · TG 641 from Narita' },
+          { slot: 'pm', time: '16:15', title: 'Car pickup', sub: 'Arrivals Hall, Door 4', key: true },
+          { slot: 'eve', time: '~17:15', title: 'Arrive at hotel', sub: 'The Westin Grande Sukhumvit' }
+        ],
+        helpHead: "Can't find your car?", help: 'Contact Pear\n+66 89-926-5492 · LINE: pearc.'
+      },
+      15: {
+        title: 'Wat Sakaeo School', sub: 'Pa Mok District, Ang Thong\n10 teachers · 10:00–12:00', lead: 'Buddharaksa Foundation',
+        team: [
+          { k: 'LECTURERS', v: 'Chuck, Lijie, Phil, Elissa, Pear' },
+          { k: 'VOLUNTEER', v: 'Manie' },
+          { k: 'AIS FACILITATORS', v: '[Number to add]' }
+        ],
+        tl: [
+          { slot: 'am', time: '07:00', title: 'Van pickup · Westin', sub: 'The Westin Grande Sukhumvit', key: true, url: 'https://maps.app.goo.gl/FDYbF7EjAtm7Jhzq5' },
+          { slot: 'am', time: '07:30', title: "Van pickup · Pear's house", sub: '', key: true },
+          { slot: 'am', time: '10:00', title: 'Workshop', sub: 'Wat Sakaeo School · until 12:00' },
+          { slot: 'pm', time: '12:00', title: 'Lunch', sub: 'Until 13:00' },
+          { slot: 'pm', time: '13:00', title: 'Van back to the hotel', sub: 'Arrive about 15:00' }
+        ],
+        vans: [
+          { label: 'VAN 1 · MAIN GROUP', rows: [
+            { k: 'ARRANGED BY', v: 'DTGO / Buddharaksa Foundation' },
+            { k: 'ON THE VAN (8)', v: 'Prof. Chuck + Lijie\nPhil + Elissa\nPear\nManie + family (3)' } ] },
+          { label: 'VAN 2 · VIDEOGRAPHERS (2)', rows: [
+            { k: 'ARRANGED BY', v: 'Pear (Zhou & Eesley Family Foundation)' },
+            { k: 'TRAVEL', v: 'Travelling separately. Meets the group in Ang Thong.' } ] },
+          { label: 'VAN 3 · AIS FACILITATORS', rows: [
+            { k: 'ON THE VAN', v: '[Number to add]' } ] }
+        ],
+        workshop: [
+          { k: 'WHERE', v: 'Wat Sakaeo School (Rungroj Thanakun Uppatham), Pa Mok District, Ang Thong', url: 'https://www.google.com/maps/search/?api=1&query=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%20%28%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%88%E0%B8%99%E0%B9%8C%E0%B8%98%E0%B8%99%E0%B8%81%E0%B8%B8%E0%B8%A5%E0%B8%AD%E0%B8%B8%E0%B8%9B%E0%B8%96%E0%B8%B1%E0%B8%A1%E0%B8%A0%E0%B9%8C%29%20%E0%B8%9B%E0%B9%88%E0%B8%B2%E0%B9%82%E0%B8%A1%E0%B8%81%20%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87', urlLabel: 'Open in Google Maps ↗' },
+          { k: 'PARTICIPANTS', v: '10 teachers · Roundtable seating' },
+          { k: 'GOOD TO KNOW', v: 'Most teachers have smartphones, not laptops. Activities need to work on a phone.' }
+        ],
+        links: [{ label: 'Course materials', sub: 'Dec 15 folder · bilingual slides', url: DECK15 }, surveyLink],
+        helpHead: "Can't find the van?", help: "Contact K' Nat (Buddharaksa Foundation) on LINE."
+      }
+    };
+    const orgDetail = {};
+    Object.keys(orgDays).forEach(d => ['am', 'pm', 'eve'].forEach(sl => { orgDetail[d + '-' + sl] = 1; }));
+    const authed = this.state.authed;
     const travel = { 13: 'Fly into Bangkok', 17: 'Fly to Vietnam', 24: 'Fly out of Bangkok' };
     const travelSub = { 13: 'Chuck + Lijie', 24: 'Chuck + Lijie' };
     const DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -159,44 +306,35 @@ class Component extends DCLogic {
     const isC = variant === 'C', isB = variant === 'B';
     const H = isB ? 118 : isC ? 66 : 92;
 
-    // A slot holds one session, or a list of sessions running in parallel.
     const slot = (n, s) => {
       if (travel[n] && s !== 'eve') return [s === 'am' ? [travel[n], 'travel', travelSub[n] || ''] : ['', 'travel']];
-      const e = ev[n] && ev[n][s];
-      return !e ? [] : Array.isArray(e[0]) ? e : [e];
+      const v = ev[n] && ev[n][s];
+      if (!v) return [];
+      return Array.isArray(v[0]) ? v : [v];
     };
     const get = (n, s, i) => slot(n, s)[+i || 0] || null;
     const cell = (n, s) => {
       const list = slot(n, s);
-      const items = list.length ? list.map((e, i) => item(n, s, i, e, list.length > 1)) : [item(n, s, 0, null)];
-      return { n: items.length, items, wrap: { display: 'flex', gap: 4, minWidth: 0 } };
+      const items = list.length ? list.map((e, i) => item(n, s, i, e, list.length > 1)) : [item(n, s, 0, null, false)];
+      return { items, wrap: { display: 'flex', gap: 4, minWidth: 0 } };
     };
     const item = (n, s, i, e, parallel) => {
-      const key = n + '-' + s + '-' + i, picked = isC && this.state.pick === key;
+      const key = n + '-' + s + '-' + i, hasOrg = authed && !!orgDetail[n + '-' + s];
+      if (hasOrg && !e) e = ['', 'travel', ''];
+      const picked = isC && this.state.pick === key;
       const base = { flex: '1 1 0', minWidth: 0, minHeight: s === 'eve' ? H / 2 : H, borderRadius: 8, padding: isB ? '10px' : isC ? '6px' : '7px 8px', fontSize: isB ? 13 : isC ? 11.5 : 12, lineHeight: 1.3, boxSizing: 'border-box', overflowWrap: 'anywhere' };
-      // Side-by-side sessions are narrow: smaller text, hyphenate rather than split words anywhere
-      if (parallel) Object.assign(base, { fontSize: 11, padding: '6px 5px', overflowWrap: 'normal', hyphens: 'auto' });
-      if (!e) return { title: '', sub: '', url: '', noUrl: true, sel: () => {}, box: { ...base, border: '1px dashed #D2D9E1', background: s === 'eve' ? 'rgba(250,251,252,0.7)' : 'transparent' } };
+      if (parallel) { base.fontSize = 10.5; base.padding = '5px'; base.overflowWrap = 'normal'; base.hyphens = 'auto'; }
+      if (!e) return { title: '', sel: () => {}, box: { ...base, border: '1px dashed #D2D9E1', background: s === 'eve' ? 'rgba(250,251,252,0.7)' : 'transparent' } };
       const k = K[e[1]], gray = e[1] === 'travel' || e[1] === 'dinner';
       const box = gray
         ? { ...base, background: k.bg, color: k.fg, fontWeight: 400, border: e[1] === 'dinner' ? '1px solid #BFE3E0' : '1px dashed #C6CFD9' }
         : { ...base, background: k.bg, color: k.fg, fontWeight: 700, borderLeft: '3px solid ' + k.bar };
-      if (isC && e[0]) { box.cursor = 'pointer'; if (picked) box.boxShadow = '0 0 0 2px #10233B'; }
-      return {
-        title: e[0], sub: isC ? '' : (e[2] || ''), url: isC ? '' : (e[3] || ''), noUrl: isC || !e[3], box,
-        sel: () => {
-          if (!(isC && e[0])) return;
-          this.setState({ pick: key });
-          // On phones the details panel sits below the calendar; bring it into view.
-          if (window.matchMedia('(max-width: 700px)').matches) {
-            const d = document.querySelector('[data-m="sched-detail"]');
-            if (d) setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
-          }
-        }
-      };
+      if (isC && (e[0] || hasOrg)) { box.cursor = 'pointer'; if (picked) box.boxShadow = '0 0 0 2px #10233B'; }
+      if (hasOrg) { box.outline = '2px solid #2E8A5A'; box.outlineOffset = '-2px'; box.fontWeight = 700; }
+      return { title: e[5] === 'cont' ? '' : e[0], box, sel: () => { if (isC && (e[0] || hasOrg)) this.setState({ pick: key }); } };
     };
     const day = n => ({ dow: DOW[dowOf(n)], num: n, head: { display: 'flex', flexDirection: 'column', gap: 2, paddingBottom: 6, borderBottom: dowOf(n) === 0 ? '2px solid #10233B' : '2px solid #D8DEE6' } });
-    const blankCell = { n: 0, items: [], wrap: {} };
+    const blankCell = { items: [], wrap: {} };
     const mkWeek = (from, to, label) => {
       const ns = []; for (let n = from; n <= to; n++) ns.push(n);
       const pad = 7 - ns.length;
@@ -208,12 +346,81 @@ class Component extends DCLogic {
     const wk = this.state.week;
 
     const [pn, ps, pi] = this.state.pick.split('-');
-    const pe = get(+pn, ps, pi) || ['', 'travel'];
+    const pickOrg = authed ? orgDetail[pn + '-' + ps] : null;
+    let pe = get(+pn, ps, pi) || ['', 'travel'];
+    const leadStyleX = 'a';
+    const od = pickOrg ? { ...orgDays[pn] } : null;
+    if (od && od.lead && leadStyleX === 'b') od.subX = 'Lead organizer: ' + od.lead + '\n' + od.sub;
+    if (od) pe = [od.title, pe[1] && pe[0] ? pe[1] : (+pn === 15 ? 'school' : 'travel'), od.subX || od.sub, pe[3] || (+pn === 15 ? (get(15, 'pm', 0) || [])[3] : ''), pe[4]];
     const pk = K[pe[1]];
 
     const variants = ['A', 'B', 'C'];
     const reveal = (d, extra) => ({ ...extra, opacity: this.state.shown ? 1 : 0, transform: this.state.shown ? 'translateY(0)' : 'translateY(24px)', transition: 'opacity 0.8s cubic-bezier(0.2,0.7,0.2,1) ' + d + 's, transform 0.8s cubic-bezier(0.2,0.7,0.2,1) ' + d + 's' });
+    const st = this.state;
+    const pill = on => ({ border: 'none', borderRadius: 999, padding: '7px 12px', fontFamily: 'inherit', fontSize: 12, fontWeight: 700, cursor: 'pointer', background: on ? '#FFFFFF' : 'rgba(255,255,255,0.08)', color: on ? '#10233B' : '#E8EEF5', whiteSpace: 'nowrap' });
+    const submitCode = (ev) => {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      const v = this.codeRef.current ? this.codeRef.current.value.trim() : '';
+      if (v !== 'welovekla26') { this.setState({ codeErr: true }); return; }
+      this.setState({ authed: true, login: false, codeErr: false, pick: '13-pm-0', contactOpen: false, dayOpen: false });
+    };
+    const leadStyle = 'a';
+    const mkTl = list => list.map((t, i) => {
+      const hl = t.slot === ps;
+      return { time: t.time, title: t.title, sub: t.sub, url: t.url || '', hasUrl: !!t.url,
+        timeStyle: { fontSize: 12.5, fontWeight: 700, color: hl ? '#FFFFFF' : '#8FB8E0', paddingTop: 1, whiteSpace: 'nowrap' },
+        titleStyle: { fontSize: 14.5, fontWeight: t.key ? 900 : 700, color: hl ? '#FFFFFF' : '#AACDEE' },
+        dot: { width: 10, height: 10, borderRadius: 999, marginTop: 3, flex: 'none', background: t.key ? '#5BB5B0' : (hl ? '#FFFFFF' : 'rgba(255,255,255,0.35)') },
+        line: { width: 2, flex: 1, background: i === list.length - 1 ? 'transparent' : 'rgba(255,255,255,0.18)', marginTop: 3 } };
+    });
+    const tabPill = on => ({ flex: '1 1 0', whiteSpace: 'nowrap', border: 'none', borderRadius: 999, padding: '7px 10px', fontFamily: 'inherit', fontSize: 12, fontWeight: 700, cursor: 'pointer', background: on ? '#FFFFFF' : 'transparent', color: on ? '#10233B' : '#E8EEF5' });
+    let org = { on: false, tl: [], secs: [], phases: [], links: [], tabs: [], tlOn: false, tabsOn: false, linksOn: false, helpOn: false, help: '', helpHead: '' };
+    if (od) {
+      const simple = !od.vans;
+      org = { ...org, on: true, tl: mkTl(od.tl), links: od.links || [], help: od.help, helpHead: od.helpHead };
+      if (simple) {
+        org.tlOn = true; org.helpOn = true;
+      } else {
+        const vs = 'b';
+        const tabList = vs === 'b' ? [['day', 'Day'], ['vans', 'Vans'], ['workshop', 'Workshop'], ['links', 'Links']]
+          : vs === 'c' ? [['day', 'Day'], ['vans', 'Travel'], ['workshop', 'Workshop']]
+          : [['day', 'Day'], ['workshop', 'Workshop'], ['links', 'Links']];
+        let tab = st.tab || 'day';
+        if (!tabList.some(t => t[0] === tab)) tab = tabList[0][0];
+        const compact = tabList.length > 3;
+        org.tabsOn = true;
+        org.tabs = tabList.map(([k, label]) => ({ label, sel: () => this.setState({ tab: k }), style: { ...tabPill(tab === k), ...(compact ? { fontSize: 11.5, padding: '7px 4px' } : {}) } }));
+        org.tlOn = tab === 'day';
+        const vanSecs = od.vans || [];
+        const wsSec = [{ label: 'WORKSHOP', rows: od.workshop }].concat(od.team ? [{ label: 'TEAM', rows: od.team }] : []);
+        org.secs = tab === 'day' ? (vs === 'a' ? vanSecs : []) : tab === 'vans' ? vanSecs : tab === 'workshop' ? wsSec : [];
+        org.linksOn = tab === 'links' || (vs === 'c' && tab === 'workshop');
+        org.helpOn = tab === 'day';
+      }
+    }
     return {
+      headBtn: !authed,
+      footBtn: true,
+      openPortal: (ev) => { ev.preventDefault(); window.scrollTo(0, 0); if (!authed) this.setState({ login: true, codeErr: false }); },
+      org,
+      dockOn: authed && !!od && !!od.lead,
+      vanOpts: [['a', '6a In Day tab'], ['b', '6b 4 tabs'], ['c', '6c Travel tab']].map(([k, label]) => ({ label, sel: () => this.setState({ vanStyle: k }), style: pill((st.vanStyle || 'a') === k) })),
+      leadOpts: [['a', '5a Category line'], ['b', '5b Under title'], ['c', '5c Badge']].map(([k, label]) => ({ label, sel: () => this.setState({ leadStyle: k, pick: this.state.pick.startsWith('15-') ? this.state.pick : '15-am-0' }), style: pill(leadStyle === k) })),
+      authed,
+      loginModal: st.login && st.mode === 'modal',
+      loginPage: st.login && st.mode === 'page',
+      showSchedule: !(st.login && st.mode === 'page'),
+      codeErr: st.codeErr,
+      codeRef: this.codeRef,
+      openLogin: (ev) => { ev.preventDefault(); this.setState({ login: true, codeErr: false }); window.scrollTo(0, 0); },
+      closeLogin: (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); this.setState({ login: false, codeErr: false }); },
+      submitCode,
+      codeKey: (ev) => { if (ev.key === 'Enter') submitCode(ev); },
+      signOut: (ev) => { ev.preventDefault(); this.setState({ authed: false }); },
+      modeOpts: [['modal', '2a Pop-up'], ['page', '2b Page']].map(([k, label]) => ({ label, sel: () => this.setState({ mode: k }), style: pill(st.mode === k) })),
+      toggleAuth: () => this.setState({ authed: !authed, login: false, pick: '13-pm-0', dayOpen: false }),
+      authLabel: authed ? 'Signed in ✓' : 'Signed out',
+      authStyle: { ...pill(authed), background: authed ? '#2E8A5A' : 'rgba(255,255,255,0.08)', color: '#FFFFFF' },
       contactOpen: !!this.state.contactOpen,
       openContact: (ev) => { ev.preventDefault(); this.setState({ contactOpen: true }); },
       closeContact: () => this.setState({ contactOpen: false }),
@@ -229,11 +436,10 @@ class Component extends DCLogic {
         : { background: 'transparent', color: '#33465C', border: 'none', borderRadius: 999, padding: '11px 22px', fontFamily: 'inherit', fontSize: 14, fontWeight: 400, whiteSpace: 'nowrap', cursor: 'pointer' } })),
       otherWeek: () => this.setState({ week: wk ? 0 : 1 }),
       otherWeekLabel: wk ? '← WEEK 1' : 'WEEK 2 →',
-      det: { kind: pk.label.toUpperCase(), dot: { width: 9, height: 9, borderRadius: 999, background: pk.bar, display: 'inline-block' }, when: DOWL[dowOf(+pn)] + ', Dec ' + pn + ' · ' + SL[ps], title: pe[0], sub: pe[2] || '', url: pe[3] || '', cta: pe[4] || 'VISIT SCHOOL PAGE ↗' },
+      det: { hasTeam: false, team: [], badge: od && od.lead && leadStyle === 'c' ? od.lead : '', kind: pk.label.toUpperCase(), leadInline: od && od.lead && leadStyle === 'a' ? od.lead : '', dot: { width: 9, height: 9, borderRadius: 999, background: pk.bar, display: 'inline-block' }, when: DOWL[dowOf(+pn)] + ', Dec ' + pn + ' · ' + SL[ps], title: pe[0], sub: pe[2] || '', url: pe[3] || '', urlLabel: pe[4] || 'VISIT SCHOOL PAGE ↗', locked: !authed && !!pe[0] },
       variants: variants.map(v => ({ label: v, sel: () => this.setState({ variant: v }), style: { width: 36, height: 36, borderRadius: 999, border: 'none', fontFamily: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer', background: v === variant ? '#FFFFFF' : 'transparent', color: v === variant ? '#10233B' : '#E8EEF5' } }))
     };
   }
 }
 </script>
-
-</body></html>
+</body>
