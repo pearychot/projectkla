@@ -115,7 +115,7 @@ a { color:#24507E; } a:hover { color:#10233B; }
                 </sc-if>
                 <sc-if value="{{ org.tlOn }}" hint-placeholder-val="{{ true }}">
                   <div style="display:flex; flex-direction:column;">
-                    <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; color:#8FB8E0; margin-bottom:12px;">TIMELINE</div>
+                    <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; color:#8FB8E0; margin-bottom:12px;">{{ org.tlLabel }}</div>
                     <sc-for list="{{ org.tl }}" as="t" hint-placeholder-count="5">
                   <div style="display:grid; grid-template-columns:56px 14px 1fr; column-gap:10px;">
                     <div style="{{ t.timeStyle }}">{{ t.time }}</div>
@@ -123,10 +123,26 @@ a { color:#24507E; } a:hover { color:#10233B; }
                     <div style="padding-bottom:14px; display:flex; flex-direction:column; gap:2px;">
                       <div style="{{ t.titleStyle }}">{{ t.title }}</div>
                       <div style="font-size:12.5px; line-height:1.5; color:#AACDEE; white-space:pre-line;">{{ t.sub }}</div>
-                      <sc-if value="{{ t.hasUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ t.url }}" target="_blank" rel="noopener" style="font-size:12.5px; font-weight:700; color:#FFFFFF;" style-hover="color:#AACDEE;">Open in Maps ↗</a></sc-if>
+                      <sc-if value="{{ t.hasUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ t.url }}" target="_blank" rel="noopener" style="font-size:12.5px; font-weight:700; color:#FFFFFF;" style-hover="color:#AACDEE;">{{ t.urlLabel }}</a></sc-if>
                     </div>
                   </div>
                 </sc-for>
+                    <sc-for list="{{ org.tracks }}" as="tr" hint-placeholder-count="1">
+                      <div style="display:flex; flex-direction:column; border-top:1px solid rgba(255,255,255,0.12); padding-top:14px; margin-top:4px;">
+                        <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; color:#8FB8E0; margin-bottom:12px;">{{ tr.label }}</div>
+                    <sc-for list="{{ tr.tl }}" as="t" hint-placeholder-count="5">
+                  <div style="display:grid; grid-template-columns:56px 14px 1fr; column-gap:10px;">
+                    <div style="{{ t.timeStyle }}">{{ t.time }}</div>
+                    <div style="display:flex; flex-direction:column; align-items:center;"><span style="{{ t.dot }}"></span><span style="{{ t.line }}"></span></div>
+                    <div style="padding-bottom:14px; display:flex; flex-direction:column; gap:2px;">
+                      <div style="{{ t.titleStyle }}">{{ t.title }}</div>
+                      <div style="font-size:12.5px; line-height:1.5; color:#AACDEE; white-space:pre-line;">{{ t.sub }}</div>
+                      <sc-if value="{{ t.hasUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ t.url }}" target="_blank" rel="noopener" style="font-size:12.5px; font-weight:700; color:#FFFFFF;" style-hover="color:#AACDEE;">{{ t.urlLabel }}</a></sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+                      </div>
+                    </sc-for>
                   </div>
                 </sc-if>
                 <sc-for list="{{ org.secs }}" as="sec" hint-placeholder-count="2">
@@ -262,40 +278,161 @@ class Component extends DCLogic {
         helpHead: "Can't find your car?", help: 'Contact Pear\n+66 89-926-5492 · LINE: pearc.'
       },
       15: {
-        title: 'Wat Sakaeo School', sub: 'Pa Mok District, Ang Thong\n10 teachers · 10:00–12:00', lead: 'Buddharaksa Foundation',
-        team: [
-          { k: 'LECTURERS', v: 'Chuck, Lijie, Phil, Elissa, Pear' },
-          { k: 'VOLUNTEER', v: 'Manie' },
-          { k: 'AIS FACILITATORS', v: '[Number to add]' }
-        ],
+        kind: 'school', tlLabel: 'MAIN GROUP', title: 'Wat Sakaeo School', sub: 'Pa Mok District, Ang Thong\n10 teachers · 10:00–12:00', lead: 'Buddharaksa Foundation',
         tl: [
-          { slot: 'am', time: '07:00', title: 'Van pickup · Westin', sub: 'The Westin Grande Sukhumvit', key: true, url: 'https://maps.app.goo.gl/FDYbF7EjAtm7Jhzq5' },
+          { slot: 'am', time: '07:00', title: 'Van pickup · Westin', sub: '', key: true, url: 'https://maps.app.goo.gl/FDYbF7EjAtm7Jhzq5' },
           { slot: 'am', time: '07:30', title: "Van pickup · Pear's house", sub: '', key: true },
-          { slot: 'am', time: '10:00', title: 'Workshop', sub: 'Wat Sakaeo School · until 12:00' },
-          { slot: 'pm', time: '12:00', title: 'Lunch', sub: 'Until 13:00' },
-          { slot: 'pm', time: '13:00', title: 'Van back to the hotel', sub: 'Arrive about 15:00' }
+          { slot: 'am', time: '10:00', title: 'Workshop', sub: 'Until 12:00' },
+          { slot: 'pm', time: '12:00', title: 'Lunch', sub: 'Until 13:00 · Chuck + Lijie are vegetarian (fish sauce OK)' },
+          { slot: 'pm', time: '13:00', title: 'Van back to the hotel', sub: 'Arrive about 15:00' },
+          { slot: 'pm', time: '15:00', title: 'AIS facilitator briefing for Dec 23', sub: 'Microsoft Teams · until 15:30\nWith AIS staff from Chiang Mai and Chiang Rai\nMeeting ID 411 601 352 586 929 · Passcode vC6g4J9j', key: true, url: 'https://teams.microsoft.com/meet/411601352586929?p=XNgoGdLD1xlVys7zrK', urlLabel: 'Join on Teams ↗' },
+          { slot: 'eve', time: '17:00', title: 'Group dinner (tentative)', sub: 'Near the Westin · everyone, incl. Emily\nSync up to plan for Bangkok University' }
         ],
+        tracks: [ { label: 'EMILY ARRIVES', tl: [
+          { slot: 'am', time: '11:30', title: 'UA 820 lands', sub: 'Suvarnabhumi · from Hong Kong' },
+          { slot: 'pm', time: '12:40', title: 'Car pickup · Suvarnabhumi', sub: 'Door 4', key: true },
+          { slot: 'pm', time: '~13:40', title: 'Arrive at the Westin', sub: '' } ] } ],
         vans: [
-          { label: 'VAN 1 · MAIN GROUP', rows: [
+          { label: 'VAN · MAIN GROUP', rows: [
             { k: 'ARRANGED BY', v: 'DTGO / Buddharaksa Foundation' },
-            { k: 'ON THE VAN (8)', v: 'Prof. Chuck + Lijie\nPhil + Elissa\nPear\nManie + family (3)' } ] },
-          { label: 'VAN 2 · VIDEOGRAPHERS (2)', rows: [
-            { k: 'ARRANGED BY', v: 'Pear (Zhou & Eesley Family Foundation)' },
-            { k: 'TRAVEL', v: 'Travelling separately. Meets the group in Ang Thong.' } ] },
-          { label: 'VAN 3 · AIS FACILITATORS', rows: [
-            { k: 'ON THE VAN', v: '[Number to add]' } ] }
+            { k: 'ON BOARD (8)', v: 'Prof. Chuck + Lijie\nPhil + Elissa\nPear\nManie + family (3)' } ] },
+          { label: 'VIDEOGRAPHERS', rows: [
+            { k: 'ARRANGED BY', v: 'Pear (Zhou & Eesley Family Foundation) · own transport' },
+            { k: 'ON BOARD (2)', v: 'Videographers · meet the group in Ang Thong' } ] },
+          { label: 'CAR · BANGKOK (EMILY)', rows: [
+            { k: 'ARRANGED BY', v: 'Pear' },
+            { k: 'ON BOARD (1)', v: 'Emily · Suvarnabhumi to the Westin' } ] }
         ],
         workshop: [
-          { k: 'WHERE', v: 'Wat Sakaeo School (Rungroj Thanakun Uppatham), Pa Mok District, Ang Thong', url: 'https://www.google.com/maps/search/?api=1&query=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%20%28%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%88%E0%B8%99%E0%B9%8C%E0%B8%98%E0%B8%99%E0%B8%81%E0%B8%B8%E0%B8%A5%E0%B8%AD%E0%B8%B8%E0%B8%9B%E0%B8%96%E0%B8%B1%E0%B8%A1%E0%B8%A0%E0%B9%8C%29%20%E0%B8%9B%E0%B9%88%E0%B8%B2%E0%B9%82%E0%B8%A1%E0%B8%81%20%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87', urlLabel: 'Open in Google Maps ↗' },
+          { k: 'WHERE', v: 'Wat Sakaeo School (Rungroj Thanakun Uppatham)', url: 'https://www.google.com/maps/search/?api=1&query=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%20%28%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%88%E0%B8%99%E0%B9%8C%E0%B8%98%E0%B8%99%E0%B8%81%E0%B8%B8%E0%B8%A5%E0%B8%AD%E0%B8%B8%E0%B8%9B%E0%B8%96%E0%B8%B1%E0%B8%A1%E0%B8%A0%E0%B9%8C%29%20%E0%B8%9B%E0%B9%88%E0%B8%B2%E0%B9%82%E0%B8%A1%E0%B8%81%20%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87', urlLabel: 'Open in Google Maps ↗' },
           { k: 'PARTICIPANTS', v: '10 teachers · Roundtable seating' },
           { k: 'GOOD TO KNOW', v: 'Most teachers have smartphones, not laptops. Activities need to work on a phone.' }
         ],
-        links: [{ label: 'Course materials', sub: 'Dec 15 folder · bilingual slides', url: DECK15 }, surveyLink],
-        helpHead: "Can't find the van?", help: "Contact K' Nat (Buddharaksa Foundation) on LINE."
+        team: [
+          { k: 'MAIN ORGANIZERS', v: "K' Tow + K' Pim · Buddharaksa Foundation" },
+          { k: 'LECTURERS', v: 'Chuck, Lijie, Phil, Elissa, Pear' },
+          { k: 'VOLUNTEER', v: 'Manie' },
+          { k: 'AIS FACILITATORS', v: 'TBD' }
+        ],
+        links: [{ label: 'Course materials', sub: 'Dec 15 folder', url: DECK15 }, surveyLink],
+        helpHead: "Can't find your car or van?", help: "Contact K' Nat (Buddharaksa Foundation) on LINE."
+      },
+      17: {
+        kind: 'travel', title: 'Fly out of Bangkok', sub: 'Two cars from the Westin to Suvarnabhumi', tlLabel: 'CHUCK + LIJIE · TO VIETNAM',
+        tracks: [ { label: 'PHIL, ELISSA + EMILY', tl: [
+          { slot: 'am', time: 'TBD', title: 'Car pickup · Westin', sub: 'Set once the flight is booked', key: true },
+          { slot: 'am', time: 'TBD', title: 'Flight out', sub: 'Suvarnabhumi' } ] } ],
+        tl: [
+          { slot: 'am', time: 'TBD', title: 'Car pickup · Westin', sub: 'Set once the flight is booked', key: true },
+          { slot: 'am', time: 'TBD', title: 'Flight to Vietnam', sub: 'Suvarnabhumi · 10–11 AM requested' }
+        ],
+        vans: [
+          { label: 'CAR 1 · CHUCK + LIJIE', rows: [
+            { k: 'ARRANGED BY', v: 'Pear' },
+            { k: 'ON BOARD (2)', v: 'Chuck + Lijie · Westin to Suvarnabhumi' } ] },
+          { label: 'CAR 2 · PHIL, ELISSA + EMILY', rows: [
+            { k: 'ARRANGED BY', v: 'Pear' },
+            { k: 'ON BOARD (3)', v: 'Phil, Elissa + Emily · Westin to Suvarnabhumi' } ] }
+        ],
+        helpHead: "Can't find your car?", help: "Contact Pear · +66 89-926-5492 · LINE: pearc."
+      },
+      19: {
+        slots: ['pm', 'eve'],
+        kind: 'travel', title: 'Back to Bangkok', sub: 'Car from Suvarnabhumi to the Sheraton Grande',
+        tl: [
+          { slot: 'pm', time: 'TBD', title: 'Land at Suvarnabhumi', sub: 'Afternoon flight requested' },
+          { slot: 'pm', time: 'TBD', title: 'Car pickup · Suvarnabhumi', sub: 'Door 4 · set once the flight is booked', key: true },
+          { slot: 'eve', time: '', title: 'Check in · Sheraton Grande', sub: '' }
+        ],
+        daySecs: [
+          { label: 'OVERNIGHT', rows: [ { k: 'HOTEL', v: 'Sheraton Grande Sukhumvit · Asok\nUntil the Dec 22 flight to Chiang Rai', url: 'https://www.google.com/maps/search/?api=1&query=Sheraton%20Grande%20Sukhumvit%20Bangkok', urlLabel: 'Open in Google Maps ↗' } ] }
+        ],
+        vans: [
+          { label: 'CAR · BANGKOK', rows: [
+            { k: 'ARRANGED BY', v: 'Pear' },
+            { k: 'ON BOARD (2)', v: 'Chuck + Lijie · Suvarnabhumi to the Sheraton Grande' } ] }
+        ],
+        helpHead: "Can't find your car?", help: "Contact Pear · +66 89-926-5492 · LINE: pearc."
+      },
+      22: {
+        kind: 'travel', title: 'Travel to Chiang Rai', sub: 'Wat Rong Khun, then the hotel in Wiang Kaen', lead: 'Buddharaksa Foundation',
+        tl: [
+          { slot: 'am', time: '05:30', title: 'Car pickup · Sheraton Grande', sub: '', key: true },
+          { slot: 'am', time: '~06:15', title: 'Meet Pear at Suvarnabhumi', sub: 'Thai Airways domestic check-in' },
+          { slot: 'am', time: '08:10', title: 'TG 130 to Chiang Rai', sub: 'Lands 09:40 · Mae Fah Luang Chiang Rai Airport' },
+          { slot: 'am', time: '10:00', title: 'Van to Wat Rong Khun', sub: 'White Temple', key: true, url: 'https://www.google.com/maps/search/?api=1&query=Wat%20Rong%20Khun%20Chiang%20Rai' },
+          { slot: 'am', time: '11:00', title: 'Wat Rong Khun + lunch', sub: 'Flexible · until 13:30' },
+          { slot: 'pm', time: '13:30', title: 'Van to the hotel', sub: 'Rest stop on the way', key: true },
+          { slot: 'pm', time: '15:30', title: 'Check in and rest', sub: '' },
+          { slot: 'eve', time: '17:00', title: 'Dinner', sub: 'Until 18:00' }
+        ],
+        daySecs: [
+          { label: 'OVERNIGHT', rows: [ { k: 'HOTEL', v: 'Kong Krid Resort · Wiang Kaen\nAbout 2 hrs from Chiang Rai Airport', url: 'https://www.google.com/maps/search/?api=1&query=Kong%20Krid%20Resort%20Wiang%20Kaen%20Chiang%20Rai', urlLabel: 'Open in Google Maps ↗' } ] }
+        ],
+        vans: [
+          { label: 'CAR · BANGKOK', rows: [
+            { k: 'ARRANGED BY', v: 'Pear' },
+            { k: 'ON BOARD (2)', v: 'Chuck + Lijie · Sheraton Grande to Suvarnabhumi' } ] },
+          { label: 'VAN · CHIANG RAI', rows: [
+            { k: 'ARRANGED BY', v: 'DTGO' },
+            { k: 'ON BOARD (9)', v: "Prof. Chuck, Lijie, Pear\nK' Bee + 3\nK' Phueng\nManie" } ] }
+        ],
+        helpHead: "Can't find your car or van?", help: "Bangkok car: contact Pear · +66 89-926-5492 · LINE: pearc.\nIn Chiang Rai: contact K' Aoey (Buddharaksa Foundation)."
+      },
+      23: {
+        kind: 'school', title: 'Chanat Piya-ui Border Patrol Police School', sub: 'Chiang Rai\n18 teachers · 09:00–12:00', lead: 'Buddharaksa Foundation',
+        tl: [
+          { slot: 'am', time: '07:00', title: 'Breakfast', sub: 'At the hotel, or vegetarian food from 7-Eleven on the way' },
+          { slot: 'am', time: '08:30', title: 'Arrive at the school', sub: '' },
+          { slot: 'am', time: '09:00', title: 'Workshop', sub: 'Until 12:00', key: true },
+          { slot: 'pm', time: '12:00', title: 'Lunch', sub: 'Until 13:00 · vegetarian, no fish sauce' },
+          { slot: 'pm', time: '13:00', title: 'Workshop continues', sub: 'Optional, if the group wishes · until 13:30' },
+          { slot: 'pm', time: '13:30', title: 'Van to Chiang Rai Airport', sub: 'Extra time for crowds · food court at the airport', key: true },
+          { slot: 'pm', time: '18:55', title: 'TG 137 to Bangkok', sub: 'Lands 20:25 · Suvarnabhumi' },
+          { slot: 'eve', time: '~21:00', title: 'Car pickup · Suvarnabhumi', sub: 'Door 4', key: true },
+          { slot: 'eve', time: '~21:30', title: 'Drop-off · Hilton Suvarnabhumi', sub: 'Chuck + Lijie · Hilton Bangkok Suvarnabhumi Golf Resort & Spa', url: 'https://www.google.com/maps/search/?api=1&query=Hilton%20Bangkok%20Suvarnabhumi%20Golf%20Resort%20%26%20Spa' }
+        ],
+        vans: [
+          { label: 'VAN · CHIANG RAI', rows: [
+            { k: 'ARRANGED BY', v: 'DTGO' },
+            { k: 'ON BOARD (9)', v: "Prof. Chuck, Lijie, Pear\nK' Bee + 3\nK' Phueng\nManie" } ] },
+          { label: 'AIS TEAM', rows: [
+            { k: 'ARRANGED BY', v: 'AIS · own transport' },
+            { k: 'ON BOARD (7)', v: '5 facilitators from Chiang Rai and Chiang Mai, 2 media · meet the group at the school' } ] },
+          { label: 'CAR · BANGKOK', rows: [
+            { k: 'ARRANGED BY', v: "Pear (Pear's car)" },
+            { k: 'ON BOARD (3)', v: 'Pear, Chuck + Lijie\nFirst stop: Chuck + Lijie at Hilton Bangkok Suvarnabhumi Golf Resort & Spa', url: 'https://www.google.com/maps/search/?api=1&query=Hilton%20Bangkok%20Suvarnabhumi%20Golf%20Resort%20%26%20Spa', urlLabel: 'Open in Google Maps ↗' } ] }
+        ],
+        workshop: [
+          { k: 'WHERE', v: 'Chanat Piya-ui Border Patrol Police School', url: 'https://www.google.com/maps/search/?api=1&query=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%95%E0%B8%B3%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%95%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%A7%E0%B8%99%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B9%81%E0%B8%94%E0%B8%99%E0%B8%8A%E0%B8%99%E0%B8%B1%E0%B8%95%E0%B8%96%E0%B9%8C%E0%B8%9B%E0%B8%B4%E0%B8%A2%E0%B8%B0%E0%B8%AD%E0%B8%B8%E0%B8%A2%20%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2', urlLabel: 'Open in Google Maps ↗' },
+          { k: 'PARTICIPANTS', v: '18 teachers · Roundtable seating' }
+        ],
+        team: [
+          { k: 'MAIN ORGANIZER', v: "Chunchanok (K' Aoey) · Northern Regional Manager" },
+          { k: 'LECTURERS', v: 'Chuck, Lijie, Pear' },
+          { k: 'VOLUNTEER', v: 'Manie' },
+          { k: 'AIS FACILITATORS', v: '5 facilitators, 1 photographer, 1 videographer' }
+        ],
+        links: [{ label: 'Course materials', sub: 'Dec 23 folder', url: 'https://drive.google.com/drive/folders/1E5r9M98JUkx1YBOBukmGVg21vXpMUm1p' }, surveyLink],
+        helpHead: "Can't find your car or van?", help: "Bangkok car: contact Pear · +66 89-926-5492 · LINE: pearc.\nIn Chiang Rai: contact K' Aoey (Buddharaksa Foundation)."
+      },
+      24: {
+        kind: 'travel', title: 'Fly out of Bangkok', sub: 'To Manila · departs 11:15',
+        tl: [
+          { slot: 'am', time: '07:45', title: 'Car pickup · Hilton Suvarnabhumi', sub: 'About 15 min to the airport', key: true },
+          { slot: 'am', time: '~08:05', title: 'Arrive at Suvarnabhumi', sub: 'International check-in · about 3 hrs before departure' },
+          { slot: 'am', time: '11:15', title: 'Flight to Manila', sub: 'Flight number TBD' }
+        ],
+        vans: [
+          { label: 'CAR · BANGKOK', rows: [
+            { k: 'ARRANGED BY', v: 'Pear' },
+            { k: 'ON BOARD (2)', v: 'Chuck + Lijie · Hilton Suvarnabhumi to Suvarnabhumi Airport' } ] }
+        ],
+        helpHead: "Can't find your car?", help: "Contact Pear · +66 89-926-5492 · LINE: pearc."
       }
     };
     const orgDetail = {};
-    Object.keys(orgDays).forEach(d => ['am', 'pm', 'eve'].forEach(sl => { orgDetail[d + '-' + sl] = 1; }));
+    Object.keys(orgDays).forEach(d => (orgDays[d].slots || ['am', 'pm', 'eve']).forEach(sl => { orgDetail[d + '-' + sl] = 1; }));
     const authed = this.state.authed;
     const travel = { 13: 'Fly into Bangkok', 17: 'Fly to Vietnam', 24: 'Fly out of Bangkok' };
     const travelSub = { 13: 'Chuck + Lijie', 24: 'Chuck + Lijie' };
@@ -351,7 +488,7 @@ class Component extends DCLogic {
     const leadStyleX = 'a';
     const od = pickOrg ? { ...orgDays[pn] } : null;
     if (od && od.lead && leadStyleX === 'b') od.subX = 'Lead organizer: ' + od.lead + '\n' + od.sub;
-    if (od) pe = [od.title, pe[1] && pe[0] ? pe[1] : (+pn === 15 ? 'school' : 'travel'), od.subX || od.sub, pe[3] || (+pn === 15 ? (get(15, 'pm', 0) || [])[3] : ''), pe[4]];
+    if (od) pe = [od.title, od.kind || (pe[1] && pe[0] ? pe[1] : 'travel'), od.subX || od.sub, pe[3] || (+pn === 15 ? (get(15, 'pm', 0) || [])[3] : ''), pe[4]];
     const pk = K[pe[1]];
 
     const variants = ['A', 'B', 'C'];
@@ -367,34 +504,32 @@ class Component extends DCLogic {
     const leadStyle = 'a';
     const mkTl = list => list.map((t, i) => {
       const hl = t.slot === ps;
-      return { time: t.time, title: t.title, sub: t.sub, url: t.url || '', hasUrl: !!t.url,
+      return { time: t.time, title: t.title, sub: t.sub, url: t.url || '', urlLabel: t.urlLabel || 'Open in Maps ↗', hasUrl: !!t.url,
         timeStyle: { fontSize: 12.5, fontWeight: 700, color: hl ? '#FFFFFF' : '#8FB8E0', paddingTop: 1, whiteSpace: 'nowrap' },
         titleStyle: { fontSize: 14.5, fontWeight: t.key ? 900 : 700, color: hl ? '#FFFFFF' : '#AACDEE' },
         dot: { width: 10, height: 10, borderRadius: 999, marginTop: 3, flex: 'none', background: t.key ? '#5BB5B0' : (hl ? '#FFFFFF' : 'rgba(255,255,255,0.35)') },
         line: { width: 2, flex: 1, background: i === list.length - 1 ? 'transparent' : 'rgba(255,255,255,0.18)', marginTop: 3 } };
     });
     const tabPill = on => ({ flex: '1 1 0', whiteSpace: 'nowrap', border: 'none', borderRadius: 999, padding: '7px 10px', fontFamily: 'inherit', fontSize: 12, fontWeight: 700, cursor: 'pointer', background: on ? '#FFFFFF' : 'transparent', color: on ? '#10233B' : '#E8EEF5' });
-    let org = { on: false, tl: [], secs: [], phases: [], links: [], tabs: [], tlOn: false, tabsOn: false, linksOn: false, helpOn: false, help: '', helpHead: '' };
+    let org = { on: false, tlLabel: 'TIMELINE', tracks: [], tl: [], secs: [], phases: [], links: [], tabs: [], tlOn: false, tabsOn: false, linksOn: false, helpOn: false, help: '', helpHead: '' };
     if (od) {
       const simple = !od.vans;
-      org = { ...org, on: true, tl: mkTl(od.tl), links: od.links || [], help: od.help, helpHead: od.helpHead };
+      org = { ...org, on: true, tl: mkTl(od.tl), tlLabel: od.tlLabel || 'TIMELINE', tracks: (od.tracks || []).map(t => ({ label: t.label, tl: mkTl(t.tl) })), links: od.links || [], help: od.help, helpHead: od.helpHead };
       if (simple) {
         org.tlOn = true; org.helpOn = true;
       } else {
-        const vs = 'b';
-        const tabList = vs === 'b' ? [['day', 'Day'], ['vans', 'Vans'], ['workshop', 'Workshop'], ['links', 'Links']]
-          : vs === 'c' ? [['day', 'Day'], ['vans', 'Travel'], ['workshop', 'Workshop']]
-          : [['day', 'Day'], ['workshop', 'Workshop'], ['links', 'Links']];
+        const tabList = [['day', 'Day'], ['vans', 'Vans']]
+          .concat(od.workshop ? [['workshop', 'Workshop']] : [])
+          .concat(od.links && od.links.length ? [['links', 'Links']] : []);
         let tab = st.tab || 'day';
         if (!tabList.some(t => t[0] === tab)) tab = tabList[0][0];
         const compact = tabList.length > 3;
         org.tabsOn = true;
         org.tabs = tabList.map(([k, label]) => ({ label, sel: () => this.setState({ tab: k }), style: { ...tabPill(tab === k), ...(compact ? { fontSize: 11.5, padding: '7px 4px' } : {}) } }));
         org.tlOn = tab === 'day';
-        const vanSecs = od.vans || [];
-        const wsSec = [{ label: 'WORKSHOP', rows: od.workshop }].concat(od.team ? [{ label: 'TEAM', rows: od.team }] : []);
-        org.secs = tab === 'day' ? (vs === 'a' ? vanSecs : []) : tab === 'vans' ? vanSecs : tab === 'workshop' ? wsSec : [];
-        org.linksOn = tab === 'links' || (vs === 'c' && tab === 'workshop');
+        const wsSec = od.workshop ? [{ label: 'WORKSHOP', rows: od.workshop }].concat(od.team ? [{ label: 'TEAM', rows: od.team }] : []) : [];
+        org.secs = tab === 'day' ? (od.daySecs || []) : tab === 'vans' ? od.vans : tab === 'workshop' ? wsSec : [];
+        org.linksOn = tab === 'links';
         org.helpOn = tab === 'day';
       }
     }
@@ -443,3 +578,4 @@ class Component extends DCLogic {
 }
 </script>
 </body>
+</html>
