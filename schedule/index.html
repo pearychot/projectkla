@@ -51,7 +51,7 @@ a { color:#24507E; } a:hover { color:#10233B; }
         <div style="{{ in1 }}">
           <div style="display:flex; flex-direction:column; gap:8px;">
             <h1 style="margin:0; font-weight:900; font-size:clamp(30px,3.6vw,44px);">Bangkok Program Schedule</h1>
-            <div style="font-size:17px; color:#24507E; font-weight:700;">December 13–24, 2026 <span style="font-size:14px; font-weight:400; color:#33465C;">(schedule is subject to change)</span></div>
+            <div style="font-size:17px; color:#24507E; font-weight:700;">December 13–24, 2026</div>
           </div>
           <div style="display:flex; flex-direction:column; align-items:flex-end; gap:14px;">
             <sc-if value="{{ headBtn }}" hint-placeholder-val="{{ false }}">
@@ -249,9 +249,9 @@ class Component extends DCLogic {
     // Synced with the live schedule (zhoueesleyfoundation.com/programs/bangkok/projectkla/schedule/), 11 Dec 2026.
     // A slot holds one session, or an array of sessions that run in parallel.
     const ev = {
-      14: { pm: ["Group dinner with Pear's family", 'dinner'], eve: ["Restart Academy ('Tung Ton Dee') · 6 PM", 'school', 'Starts at 6:00 PM at Sasin School of Management, Chulalongkorn University.', 'https://knowledge.tijthailand.org/article/detail/restart-academy-interview', 'VISIT ACADEMY PAGE ↗'] },
+      14: { am: ["Lunch with Pear's family", 'dinner'], eve: ['Sasin School of Management', 'school', 'AI & Entrepreneurship for Social Entrepreneurs · 6–8 PM.'] },
       15: { am: ['Wat Sa Kaeo School', 'school', 'Ang Thong\nCo-ed temple school. 1.5 hrs drive.', 'https://www.facebook.com/p/%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%E0%B8%AF-%E0%B8%88%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87-100064749697060/?locale=th_TH'], pm: ['Wat Sa Kaeo School', 'school', 'Ang Thong\nCo-ed temple school. 1.5 hrs drive.', 'https://www.facebook.com/p/%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%E0%B8%AF-%E0%B8%88%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87-100064749697060/?locale=th_TH', '', 'cont'], eve: ['Travel back to Bangkok', 'travel'] },
-      16: { am: ['Bangkok University · venture building', 'uni', 'Train-the-Trainer.'], pm: ['Bangkok University · applied AI', 'uni', 'Train-the-Trainer.'], eve: ['Group Dinner', 'dinner', 'Thai seafood or Chinese.'] },
+      16: { am: ['Bangkok University · venture building', 'uni', 'Train-the-Trainer.'], pm: ['Bangkok University · applied AI', 'uni', 'Train-the-Trainer.'], eve: ['Phil + family thank-you dinner', 'dinner', 'Thai cuisine.'] },
       18: { am: ['Thu Dau Mot University (TDMU) · faculty session', 'uni', 'Session with TDMU faculty, followed by lunch with the TDMU management board.'], pm: ['Đinh Thiện Lý High School', 'school', 'Session with high school students, Ho Chi Minh City.'] },
       19: { am: ['Wellspring International Bilingual School', 'school', 'Session for the launch of the school\u2019s new talent program, Ho Chi Minh City.'], pm: ['Fly back to Bangkok', 'travel'] },
       20: { am: [['G3 · 30 fellows', 'pub', 'For 30 AIS Academy fellows.\nRuns in parallel with G4.'], ['G4 · 30 coding teachers', 'pub', 'For 30 AIS Academy school coding teachers.\nRuns in parallel with G3.']], eve: ['Buddharaksa Foundation', 'dinner'] },
@@ -277,6 +277,39 @@ class Component extends DCLogic {
         ],
         helpHead: "Can't find your car?", help: 'Contact Pear\n+66 89-926-5492 · LINE: pearc.'
       },
+      14: {
+        kind: 'school', title: 'AI & Entrepreneurship for Social Entrepreneurs', sub: 'Sasin Hall, 9th floor, Sasin School of Management\n40–100 people · 18:00–20:00',
+        tl: [
+          { slot: 'am', time: '10:00', title: 'All-hands sync · Westin', sub: 'Pear meets the team · until 11:00', key: true },
+          { slot: 'am', time: '11:00', title: 'Head to Emporium', sub: '5–10 min drive' },
+          { slot: 'am', time: '11:30', title: "Lunch with Pear's family · Emporium", sub: '7 people: Chuck, Lijie, Phil, Elissa, Pear, Joe, Duang\nUntil 13:30' },
+          { slot: 'pm', time: '13:30', title: 'Free time', sub: 'Stroll around, or rest at the hotel nearby' },
+          { slot: 'pm', time: '15:30', title: 'Leave for Sasin', sub: 'From Emporium or the Westin', key: true },
+          { slot: 'eve', time: '17:00', title: 'Arrive at Sasin', sub: 'Behind MBK', url: 'https://maps.app.goo.gl/GUHCcUdWWTg6PtzS8' },
+          { slot: 'eve', time: '18:00', title: 'Workshop', sub: 'Social entrepreneurs + students · until 20:00', key: true }
+        ],
+        vans: [
+          { label: 'CAR · TO SASIN', rows: [
+            { k: 'ARRANGED BY', v: 'Pear' },
+            { k: 'ON BOARD (5)', v: 'Pear, Chuck, Lijie, Phil, Elissa · Emporium or Westin to Sasin' } ] },
+          { label: 'MEDIA', rows: [
+            { k: 'ARRANGED BY', v: 'Pear · own transport' },
+            { k: 'ON BOARD (2)', v: 'Photographer + videographer · each arrive separately, 17:00–20:00' } ] }
+        ],
+        workshop: [
+          { k: 'WHERE', v: 'Sasin Hall, 9th floor, Sasin School of Management · behind MBK', url: 'https://maps.app.goo.gl/GUHCcUdWWTg6PtzS8', urlLabel: 'Open in Google Maps ↗' },
+          { k: 'PARTICIPANTS', v: '40 signed up so far · max 100\nSocial entrepreneurs, SMEs/founders, college + high school students' },
+          { k: 'PARTICIPANTS BRING', v: 'Their own computers' },
+          { k: 'SASIN TO PREP', v: 'Flipcharts, pens, Post-its\nScreen with computer (or connect your own laptop; IT controls are at the back of the room)' },
+          { k: 'GOOD TO KNOW', v: 'Run in English with Thai facilitators' }
+        ],
+        team: [
+          { k: 'COORDINATION', v: "Pin Pin Tea-makorn · P' Kratae (Sasin)\nDAC@sasin.edu" },
+          { k: 'AIS FACILITATORS', v: 'TBD' }
+        ],
+        links: [{ label: 'Course materials', sub: 'Dec 14 folder', url: 'https://drive.google.com/drive/folders/1_dbnEPGh4v3m2l-U1OzMjPrQG6t8O6e7' }, { label: 'Sign-up form', sub: 'Share with participants to register', url: 'https://forms.gle/egL7zoZ8VTkeHnse6' }],
+        helpHead: "Need help?", help: "Contact Pear · +66 89-926-5492 · LINE: pearc."
+      },
       15: {
         kind: 'school', tlLabel: 'MAIN GROUP', title: 'Wat Sakaeo School', sub: 'Pa Mok District, Ang Thong\n10 teachers · 10:00–12:00', lead: 'Buddharaksa Foundation',
         tl: [
@@ -286,7 +319,7 @@ class Component extends DCLogic {
           { slot: 'pm', time: '12:00', title: 'Lunch', sub: 'Until 13:00 · Chuck + Lijie are vegetarian (fish sauce OK)' },
           { slot: 'pm', time: '13:00', title: 'Van back to the hotel', sub: 'Arrive about 15:00' },
           { slot: 'pm', time: '15:00', title: 'AIS facilitator briefing for Dec 23', sub: 'Microsoft Teams · until 15:30\nWith AIS staff from Chiang Mai and Chiang Rai\nMeeting ID 411 601 352 586 929 · Passcode vC6g4J9j', key: true, url: 'https://teams.microsoft.com/meet/411601352586929?p=XNgoGdLD1xlVys7zrK', urlLabel: 'Join on Teams ↗' },
-          { slot: 'eve', time: '17:00', title: 'Group dinner (tentative)', sub: 'Near the Westin · everyone, incl. Emily\nSync up to plan for Bangkok University' }
+          { slot: 'eve', time: '17:00', title: 'Dinner / all-hands (flexible)', sub: 'Near the Westin (e.g. Terminal 21) or on Zoom\nSync on Bangkok University' }
         ],
         tracks: [ { label: 'EMILY ARRIVES', tl: [
           { slot: 'am', time: '11:30', title: 'UA 820 lands', sub: 'Suvarnabhumi · from Hong Kong' },
@@ -317,13 +350,52 @@ class Component extends DCLogic {
         links: [{ label: 'Course materials', sub: 'Dec 15 folder', url: DECK15 }, surveyLink],
         helpHead: "Can't find your car or van?", help: "Contact K' Nat (Buddharaksa Foundation) on LINE."
       },
-      17: {
-        kind: 'travel', title: 'Fly out of Bangkok', sub: 'Two cars from the Westin to Suvarnabhumi', tlLabel: 'CHUCK + LIJIE · TO VIETNAM',
-        tracks: [ { label: 'PHIL, ELISSA + EMILY', tl: [
-          { slot: 'am', time: 'TBD', title: 'Car pickup · Westin', sub: 'Set once the flight is booked', key: true },
-          { slot: 'am', time: 'TBD', title: 'Flight out', sub: 'Suvarnabhumi' } ] } ],
+      16: {
+        kind: 'uni', title: 'Bangkok University', sub: 'The Banquet, Tourism Tower (A5-501) · Main Campus\n54 faculty · 08:30–16:30', lead: 'Bangkok University',
         tl: [
-          { slot: 'am', time: 'TBD', title: 'Car pickup · Westin', sub: 'Set once the flight is booked', key: true },
+          { slot: 'am', time: '07:00', title: 'Car pickup · Westin', sub: "K' Barge (BU) picks up the team", key: true },
+          { slot: 'am', time: '08:30', title: 'Registration and opening', sub: '' },
+          { slot: 'am', time: '09:15', title: 'Design Thinking & Venture Building', sub: 'Technology entrepreneurship, Design Thinking and Lean Startup' },
+          { slot: 'am', time: '10:15', title: 'Coffee break', sub: '' },
+          { slot: 'am', time: '10:30', title: 'Hands-on: Design Thinking Canvas', sub: 'Each participant works on a course they teach' },
+          { slot: 'pm', time: '12:00', title: 'Lunch', sub: 'Until 13:00' },
+          { slot: 'pm', time: '13:00', title: 'Applied AI', sub: 'Practical agentic AI integration' },
+          { slot: 'pm', time: '14:15', title: 'Coffee break', sub: '' },
+          { slot: 'pm', time: '14:30', title: 'Hands-on: AI teaching-tool prototype', sub: '' },
+          { slot: 'pm', time: '15:30', title: 'Group showcase', sub: 'Feedback and certificates · ends 16:30', key: true },
+          { slot: 'eve', time: '~18:00', title: 'Phil + family thank-you dinner', sub: 'Thai cuisine' }
+        ],
+        vans: [
+          { label: 'CAR · BANGKOK', rows: [
+            { k: 'ARRANGED BY', v: "Bangkok University (K' Barge)" },
+            { k: 'ON BOARD (5)', v: 'Chuck, Lijie, Phil, Elissa + Emily · Westin to Bangkok University' } ] },
+          { label: 'MEDIA', rows: [
+            { k: 'ARRANGED BY', v: 'Pear · own transport' },
+            { k: 'ON BOARD (2)', v: 'Photographer · 08:30–11:30\nVideographer · time TBD\nBoth meet the team at Bangkok University' } ] }
+        ],
+        workshop: [
+          { k: 'WHERE', v: 'The Banquet, Tourism Tower (A5-501)\nBangkok University Main Campus', url: 'https://www.google.com/maps/search/?api=1&query=The%20Banquet%20-%20The%20Tourism%20Tower%20%28A5-501%29%2C%20Bangkok%20University%20Main%20Campus', urlLabel: 'Open in Google Maps ↗' },
+          { k: 'PARTICIPANTS', v: '54 faculty from 9 schools · 8 groups of about 7 · Roundtable seating\nPlus the VP for Academic Affairs and 3 Assistants to the President' },
+          { k: 'PARTICIPANTS BRING', v: 'Charged laptop + charger\nA ChatGPT, Claude or Gemini account\nOne course they teach, to work on' },
+          { k: 'BU TO PREP', v: 'Projector\nBoard for Post-it notes\nPost-its, paper and pens\nRound tables for 6–8\nRefreshments and lunch' },
+          { k: 'GOOD TO KNOW', v: 'About half are deans, chairs or program directors; the rest teach regularly.\nAbout half teach business, management or entrepreneurship.\nSessions are in English, but many are more comfortable in Thai. Use plain language and visuals.' }
+        ],
+        team: [
+          { k: 'MAIN ORGANIZER', v: "Gunyootapong Nopakun (K' Barge) · Manager, Academic Collaboration and Development Project" },
+          { k: 'LECTURERS', v: 'Chuck, Lijie, Phil\nElissa, Emily, Pear' }
+        ],
+        links: [{ label: 'Course materials', sub: 'Dec 16 folder', url: 'https://drive.google.com/drive/folders/12hZTP6gX0h3Vb0kPB59AgYIdyR1fEUSw' }, surveyLink],
+        helpHead: "Can't find your car?", help: "Contact K' Barge (Bangkok University)\ngunyootapong.n@bu.ac.th · ext. 2886"
+      },
+      17: {
+        kind: 'travel', title: 'Fly out of Bangkok', sub: 'Two cars from the Westin', tlLabel: 'CHUCK + LIJIE · TO VIETNAM',
+        tracks: [ { label: 'PHIL, ELISSA + EMILY', tl: [
+          { slot: 'am', time: 'TBD', title: 'Pear picks up · Westin', sub: 'Check out · morning or noon · pickup time TBD', key: true },
+          { slot: 'pm', time: '', title: 'Bangkok sightseeing with Pear', sub: '' },
+          { slot: 'eve', time: '~20:00', title: 'Drop-off · Suvarnabhumi', sub: '3 hrs before the flight', key: true },
+          { slot: 'eve', time: '23:00', title: 'Red-eye flight out', sub: 'Suvarnabhumi' } ] } ],
+        tl: [
+          { slot: 'am', time: 'TBD', title: 'Car pickup · Westin', sub: 'Pickup time TBD', key: true },
           { slot: 'am', time: 'TBD', title: 'Flight to Vietnam', sub: 'Suvarnabhumi · 10–11 AM requested' }
         ],
         vans: [
@@ -332,7 +404,7 @@ class Component extends DCLogic {
             { k: 'ON BOARD (2)', v: 'Chuck + Lijie · Westin to Suvarnabhumi' } ] },
           { label: 'CAR 2 · PHIL, ELISSA + EMILY', rows: [
             { k: 'ARRANGED BY', v: 'Pear' },
-            { k: 'ON BOARD (3)', v: 'Phil, Elissa + Emily · Westin to Suvarnabhumi' } ] }
+            { k: 'ON BOARD (3)', v: 'Phil, Elissa + Emily · Westin, Bangkok sightseeing, then Suvarnabhumi' } ] }
         ],
         helpHead: "Can't find your car?", help: "Contact Pear · +66 89-926-5492 · LINE: pearc."
       },
