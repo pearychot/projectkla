@@ -16,6 +16,7 @@
 body { margin:0; background:#BFDCF5; font-family:'Chivo',sans-serif; color:#10233B; }
 a { color:#24507E; } a:hover { color:#10233B; }
 </style>
+<style>.dstrip::-webkit-scrollbar{display:none}</style>
 </helmet>
 <div>
   <div style="position:fixed; inset:0; z-index:0; background:linear-gradient(180deg, #D8EBFB 0%, #BFDCF5 38%, #9EC8EC 100%);"></div>
@@ -41,6 +42,9 @@ a { color:#24507E; } a:hover { color:#10233B; }
           <div style="display:flex; flex-direction:column; gap:8px;">
             <h1 style="margin:0; font-weight:900; font-size:clamp(30px,3.6vw,44px);">Bangkok Program Schedule</h1>
             <div style="font-size:17px; color:#24507E; font-weight:700;">December 13–24, 2026</div>
+            <div style="display:flex; gap:4px; background:rgba(255,255,255,0.7); border-radius:999px; padding:4px; margin-top:8px; align-self:flex-start;">
+              <sc-for list="{{ viewSeg }}" as="v" hint-placeholder-count="2"><button onClick="{{ v.sel }}" style="{{ v.style }}">{{ v.label }}</button></sc-for>
+            </div>
           </div>
           <div style="display:flex; flex-direction:column; align-items:flex-end; gap:14px;">
             <sc-if value="{{ headBtn }}" hint-placeholder-val="{{ false }}">
@@ -57,7 +61,43 @@ a { color:#24507E; } a:hover { color:#10233B; }
           </div>
         </div>
         <div style="{{ in2 }}">
-          <div style="flex:1 1 480px; min-width:0; box-sizing:border-box; background:rgba(255,255,255,0.92); border-radius:24px; padding:22px; box-shadow:0 16px 50px rgba(16,35,59,0.12); display:flex; flex-direction:column; gap:24px;">
+          <div style="{{ leftBox }}">
+            <sc-if value="{{ dayOn }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex; flex-direction:column; gap:18px;">
+                <div style="display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px; background:#EEF3F8; border-radius:16px; padding:5px;">
+                  <sc-for list="{{ dchips }}" as="c" hint-placeholder-count="12">
+                    <button onClick="{{ c.sel }}" style="{{ c.style }}"><span style="{{ c.dowStyle }}">{{ c.dow }}</span><span style="font-size:15px; font-weight:900; line-height:1.1;">{{ c.n }}</span><span style="{{ c.dot }}"></span></button>
+                  </sc-for>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:10px;">
+                  <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+                    <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; color:#5A6B7E;">{{ dayHead.week }}</div>
+                    <h2 style="margin:0; font-size:21px; font-weight:900; line-height:1.2;">{{ dayHead.title }}</h2>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <button onClick="{{ dayHead.prev }}" aria-label="Previous day" style="{{ dayHead.prevStyle }}">←</button>
+                    <button onClick="{{ dayHead.next }}" aria-label="Next day" style="{{ dayHead.nextStyle }}">→</button>
+                  </div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                  <sc-for list="{{ dayRows }}" as="r" hint-placeholder-count="3">
+                    <div style="display:flex; flex-direction:column; gap:6px;">
+                      <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-size:10.5px; font-weight:700; letter-spacing:0.12em; color:#8A97A6;">{{ r.label }}</span><span style="font-size:12.5px; font-weight:700; color:#33465C;">{{ r.name }}</span></div>
+                      <div style="display:flex; gap:10px; min-width:0;">
+                        <sc-for list="{{ r.items }}" as="it" hint-placeholder-count="1">
+                          <div onClick="{{ it.sel }}" style="{{ it.box }}">
+                            <sc-if value="{{ it.cat }}" hint-placeholder-val="{{ true }}"><div style="display:flex; align-items:center; gap:6px; font-size:10.5px; font-weight:700; letter-spacing:0.12em; opacity:0.8;"><span style="{{ it.dot }}"></span>{{ it.cat }}</div></sc-if>
+                            <div style="{{ it.titleStyle }}">{{ it.title }}</div>
+                            <sc-if value="{{ it.sub }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px; line-height:1.5; opacity:0.85;">{{ it.sub }}</div></sc-if>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ gridOn }}" hint-placeholder-val="{{ false }}">
             <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="2">
               <div style="display:grid; grid-template-columns:32px repeat(7,minmax(0,1fr)); gap:4px;">
                 <div></div>
@@ -76,9 +116,10 @@ a { color:#24507E; } a:hover { color:#10233B; }
                 </sc-for>
               </div>
             </sc-for>
+            </sc-if>
             <div style="font-size:12.5px; color:#5A6B7E;">Select any session to see details.</div>
           </div>
-          <div style="flex:0 1 290px; min-width:260px; box-sizing:border-box; max-width:380px; position:sticky; top:110px; background:#10233B; color:#FFFFFF; border-radius:24px; padding:30px; display:flex; flex-direction:column; gap:14px; box-shadow:0 16px 50px rgba(16,35,59,0.2);">
+          <div style="{{ rightBox }}">
             <sc-if value="{{ det.badge }}" hint-placeholder-val="{{ false }}">
               <div style="align-self:flex-start; display:flex; flex-direction:column; gap:1px; background:#FFFFFF; color:#10233B; border-radius:12px; padding:8px 12px;"><span style="font-size:10px; font-weight:700; letter-spacing:0.12em; color:#5A6B7E;">LEAD ORGANIZER</span><span style="font-size:14px; font-weight:900;">{{ det.badge }}</span></div>
             </sc-if>
@@ -222,7 +263,7 @@ a { color:#24507E; } a:hover { color:#10233B; }
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { week: 0, pick: '14-eve-0', shown: false, view: 'a', dayOpen: false, mode: 'modal', authed: (()=>{try{return sessionStorage.getItem('klaOrg')==='1'}catch(e){return false}})(), login: false, codeErr: false };
+  state = { week: 0, lview: 'day', pick: '15-am-0', shown: false, view: 'a', dayOpen: false, mode: 'modal', authed: (()=>{try{return sessionStorage.getItem('klaOrg')==='1'}catch(e){return false}})(), login: false, codeErr: false };
   codeRef = React.createRef();
   componentDidMount() { requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ shown: true }))); }
   renderVals() {
@@ -548,6 +589,7 @@ class Component extends DCLogic {
     const authed = this.state.authed;
     const travel = { 13: 'Fly into Bangkok', 17: 'Fly to Vietnam', 24: 'Fly out of Bangkok' };
     const travelSub = { 13: 'Chuck + Lijie', 24: 'Chuck + Lijie' };
+    const travelPm = { 13: 'Phil + Elissa' };
     const DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
     const DOWL = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const SL = { am: 'Morning', pm: 'Afternoon', eve: 'Evening' };
@@ -556,7 +598,7 @@ class Component extends DCLogic {
     const H = isB ? 118 : isC ? 66 : 92;
 
     const slot = (n, s) => {
-      if (travel[n] && s !== 'eve') return [s === 'am' ? [travel[n], 'travel', travelSub[n] || ''] : ['', 'travel']];
+      if (travel[n] && s !== 'eve') return [s === 'am' ? [travel[n], 'travel', travelSub[n] || ''] : travelPm[n] ? [travel[n], 'travel', travelPm[n]] : ['', 'travel']];
       const v = ev[n] && ev[n][s];
       if (!v) return [];
       return Array.isArray(v[0]) ? v : [v];
@@ -645,7 +687,60 @@ class Component extends DCLogic {
         org.helpOn = tab === 'day';
       }
     }
+    // ---- Laptop "Day by day" view ----
+    const lview = st.lview || 'day';
+    const DOWF = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const dayHasOrg = n => authed && ['am', 'pm', 'eve'].some(s => orgDetail[n + '-' + s]);
+    const pickDay = n => {
+      for (const s of ['am', 'pm', 'eve']) if (authed && orgDetail[n + '-' + s]) return n + '-' + s + '-0';
+      for (const s of ['am', 'pm', 'eve']) { const i = slot(n, s).findIndex(e => e && e[0]); if (i >= 0) return n + '-' + s + '-' + i; }
+      return n + '-am-0';
+    };
+    const goDay = n => this.setState({ pick: pickDay(Math.max(13, Math.min(24, n))), tab: 'day' });
+    const dn = +pn;
+    const dchips = [];
+    for (let n = 13; n <= 24; n++) {
+      const on = n === dn;
+      dchips.push({ n, sep: n === 20, dow: DOW[dowOf(n)], sel: () => goDay(n),
+        style: { gridColumn: n === 20 ? '1' : 'auto', minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, padding: '7px 0 5px', border: 'none', borderRadius: 10, fontFamily: 'inherit', cursor: 'pointer', background: on ? '#10233B' : 'transparent', color: on ? '#FFFFFF' : '#10233B' },
+        dowStyle: { fontSize: 9, fontWeight: 700, letterSpacing: '0.06em', color: on ? '#AACDEE' : '#5A6B7E' },
+        dot: { width: 5, height: 5, borderRadius: 999, background: dayHasOrg(n) ? (on ? '#7FD3A5' : '#2E8A5A') : 'transparent' } });
+    }
+    const arrow = dis => ({ flex: 'none', width: 34, height: 34, borderRadius: 999, border: '1.5px solid ' + (dis ? '#E1E6EC' : '#C6CFD9'), background: '#FFFFFF', color: dis ? '#C6CFD9' : '#10233B', fontFamily: 'inherit', fontSize: 16, cursor: dis ? 'default' : 'pointer' });
+    const dayHead = { week: dn <= 19 ? 'WEEK 1 · DEC 13–19' : 'WEEK 2 · DEC 20–24', title: DOWF[dowOf(dn)] + ', December ' + dn,
+      prev: () => { if (dn > 13) goDay(dn - 1); }, next: () => { if (dn < 24) goDay(dn + 1); }, prevStyle: arrow(dn <= 13), nextStyle: arrow(dn >= 24) };
+    const dItem = (n, s, i, e) => {
+      const key = n + '-' + s + '-' + i, hasOrg = authed && !!orgDetail[n + '-' + s];
+      const base = { flex: '1 1 0', minWidth: 0, minHeight: s === 'eve' ? 56 : 76, boxSizing: 'border-box', borderRadius: 12, padding: '11px 13px', display: 'flex', flexDirection: 'column', gap: 4, justifyContent: 'center', overflowWrap: 'anywhere' };
+      if (!e && !hasOrg) return { cat: '', title: '', sub: '', dot: {}, titleStyle: {}, sel: () => {}, box: { ...base, border: '1px dashed #D2D9E1', background: 'transparent' } };
+      if (!e) e = ['', 'travel', ''];
+      const k = K[e[1]], gray = e[1] === 'travel' || e[1] === 'dinner', cont = e[5] === 'cont';
+      const box = gray
+        ? { ...base, background: k.bg, color: k.fg, border: e[1] === 'dinner' ? '1px solid #BFE3E0' : '1px dashed #C6CFD9' }
+        : { ...base, background: k.bg, color: k.fg, borderLeft: '4px solid ' + k.bar };
+      const clickable = !!(e[0] || hasOrg || cont);
+      if (clickable) box.cursor = 'pointer';
+      if (this.state.pick === key) box.boxShadow = '0 0 0 2px #10233B';
+      if (hasOrg) { box.outline = '2px solid #2E8A5A'; box.outlineOffset = '-2px'; }
+      return { box, cat: cont || !e[0] ? '' : k.label.toUpperCase(), dot: { width: 7, height: 7, borderRadius: 999, background: k.bar, display: 'inline-block' },
+        title: cont ? '' : e[0], sub: cont ? '' : (e[2] || ''),
+        titleStyle: { fontSize: 15, lineHeight: 1.3, fontWeight: gray ? 500 : 700 },
+        sel: () => { if (clickable) this.setState({ pick: cont ? n + '-am-0' : key }); } };
+    };
+    const dayRows = [['am', 'AM', 'Morning'], ['pm', 'PM', 'Afternoon'], ['eve', 'EVE', 'Evening']].map(([s, label, name]) => {
+      const list = slot(dn, s);
+      return { label, name, items: list.length ? list.map((e, i) => dItem(dn, s, i, e)) : [dItem(dn, s, 0, null)] };
+    });
+    const seg = on => ({ border: 'none', borderRadius: 999, padding: '8px 16px', fontFamily: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer', background: on ? '#10233B' : 'transparent', color: on ? '#FFFFFF' : '#10233B', whiteSpace: 'nowrap' });
     return {
+      leftBox: lview === 'day'
+        ? { flex: '0 1 290px', minWidth: 260, maxWidth: 380, boxSizing: 'border-box', position: 'sticky', top: 110, background: 'rgba(255,255,255,0.92)', borderRadius: 24, padding: 18, boxShadow: '0 16px 50px rgba(16,35,59,0.12)', display: 'flex', flexDirection: 'column', gap: 18 }
+        : { flex: '1 1 480px', minWidth: 0, boxSizing: 'border-box', background: 'rgba(255,255,255,0.92)', borderRadius: 24, padding: 22, boxShadow: '0 16px 50px rgba(16,35,59,0.12)', display: 'flex', flexDirection: 'column', gap: 24 },
+      rightBox: lview === 'day'
+        ? { flex: '1 1 480px', minWidth: 0, boxSizing: 'border-box', background: '#10233B', color: '#FFFFFF', borderRadius: 24, padding: '34px 40px', display: 'flex', flexDirection: 'column', gap: 14, boxShadow: '0 16px 50px rgba(16,35,59,0.2)' }
+        : { flex: '0 1 290px', minWidth: 260, maxWidth: 380, boxSizing: 'border-box', position: 'sticky', top: 110, background: '#10233B', color: '#FFFFFF', borderRadius: 24, padding: 30, display: 'flex', flexDirection: 'column', gap: 14, boxShadow: '0 16px 50px rgba(16,35,59,0.2)' },
+      dayOn: lview === 'day', gridOn: lview === 'grid', dchips, dayHead, dayRows,
+      viewSeg: [['grid', 'Week grid'], ['day', 'Day by day']].map(([k, label]) => ({ label, sel: () => this.setState({ lview: k }), style: seg(lview === k) })),
       headBtn: !authed,
       footBtn: true,
       openPortal: (ev) => { ev.preventDefault(); window.scrollTo(0, 0); if (!authed) this.setState({ login: true, codeErr: false }); },
