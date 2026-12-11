@@ -55,7 +55,7 @@ a { color:#24507E; } a:hover { color:#10233B; }
       <a href="#sponsor" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Sponsor</a>
       <a href="#faq" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">FAQ</a>
       <a href="#attend" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Attend</a>
-      <a href="schedule/" sc-camel-on-click="{{ goSchedule }}" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Schedule</a>
+      <a href="https://www.zhoueesleyfoundation.com/programs/bangkok/projectkla/schedule/" sc-camel-on-click="{{ goSchedule }}" style="color:#33465C; text-decoration:none; white-space:nowrap;" style-hover="color:#10233B; font-weight:700;">Schedule</a>
     </div>
   </nav>
 
@@ -673,7 +673,7 @@ class Component extends DCLogic {
           ]
         };
       })(),
-      goSchedule: (ev) => { ev.preventDefault(); this.setState({ leaving: true }); setTimeout(() => { window.location.href = 'schedule/'; }, 520); },
+      goSchedule: (ev) => { ev.preventDefault(); this.setState({ leaving: true }); setTimeout(() => { window.location.href = 'https://www.zhoueesleyfoundation.com/programs/bangkok/projectkla/schedule/'; }, 520); },
       leaveStyle: { position: 'fixed', inset: 0, zIndex: 300, pointerEvents: this.state.leaving ? 'auto' : 'none', background: 'linear-gradient(180deg, #D8EBFB 0%, #BFDCF5 38%, #9EC8EC 100%)', opacity: this.state.leaving ? 1 : 0, transition: 'opacity 0.5s cubic-bezier(0.4,0,0.2,1)' },
       contactOpen: !!this.state.contactOpen,
       openContact: (ev) => { ev.preventDefault(); this.setState({ contactOpen: true }); },
