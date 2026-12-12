@@ -59,6 +59,16 @@ function json(res, status, body) {
   res.send(JSON.stringify(body));
 }
 
+function allowFoundationOrigin(req, res) {
+  const origin = String(req.headers.origin || '');
+  if (origin === 'https://www.zhoueesleyfoundation.com' || origin === 'https://projectkla.vercel.app') {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+}
+
 function organizerHtml(pageKey) {
   const payload = fs.readFileSync(path.join(process.cwd(), 'api', 'private', 'organizer.enc'));
   const iv = payload.subarray(0, 12);
@@ -72,6 +82,8 @@ function organizerHtml(pageKey) {
 }
 
 module.exports = function handler(req, res) {
+  allowFoundationOrigin(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
   const action = String(req.query.action || 'page');
   const codes = String(process.env.ORGANIZER_CODES || '').split(',').map((code) => code.trim()).filter(Boolean);
   const secret = process.env.SESSION_SECRET || '';
@@ -97,7 +109,20 @@ module.exports = function handler(req, res) {
 
     const expiresAt = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
     res.setHeader('Set-Cookie', `${COOKIE_NAME}=${sign(expiresAt, secret)}; Path=/programs/bangkok/projectkla/schedule/organizer/; Max-Age=${SESSION_TTL_SECONDS}; HttpOnly; Secure; SameSite=Lax`);
-    return json(res, 200, { ok: true });
+    let organizerPage;
+    try {
+      organizerPage = organizerHtml(pageKey).toString('utf8').replace(
+        /window\.KLA = \{[^;]+\};/,
+        `window.KLA = {"mode":"organizer","logoutUrl":"${BASE_URL}","publicUrl":"${BASE_URL}"};`
+      );
+    } catch (error) {
+      return json(res, 503, { ok: false, error: 'Organizer access is not configured.' });
+    }
+    res.status(200);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    return res.send(organizerPage);
   }
 
   if (action === 'logout') {
