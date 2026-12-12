@@ -115,6 +115,11 @@ module.exports = function handler(req, res) {
         /window\.KLA = \{[^;]+\};/,
         `window.KLA = {"mode":"organizer","logoutUrl":"${BASE_URL}","publicUrl":"${BASE_URL}"};`
       );
+      const facilitatorBriefingUrl = 'https://teams.microsoft.com/meet/432812420883462?p=9jDbGxVI77bmO1dZwH';
+      organizerPage = organizerPage.replaceAll(
+        "For the AIS staff helping at both workshops', key: true }",
+        `For the AIS staff helping at both workshops', key: true, url: '${facilitatorBriefingUrl}', urlLabel: 'Join on Teams \\u2197' }`
+      );
     } catch (error) {
       return json(res, 503, { ok: false, error: 'Organizer access is not configured.' });
     }
